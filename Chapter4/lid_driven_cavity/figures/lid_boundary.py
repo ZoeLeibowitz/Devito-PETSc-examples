@@ -1,5 +1,4 @@
 # The row of u below the lid of the cavity, with the ghost value of u above it
-# (the lid counterpart of Biringen and Chow, Fig. 4.5.4, in the style of mac_grid.py)
 
 from pathlib import Path
 
