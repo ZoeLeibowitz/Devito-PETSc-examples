@@ -2,7 +2,7 @@ import os
 import numpy as np
 
 from devito import (Grid, TimeFunction, Function, Eq, Operator, Border,
-                    configuration, SubDomain, NODE, Derivative, switchconfig, Constant, solve)
+                    configuration, SubDomain, NODE, Derivative, switchconfig, solve)
 from devito.symbolics import retrieve_functions
 from devito.petsc import petscsolve, EssentialBC, NullSpace
 from devito.petsc.initialize import PetscInitialize
@@ -14,7 +14,7 @@ os.environ['CC'] = 'mpicc'
 PetscInitialize()
 
 
-def _neumann_bottom(eq, t, subdomain):
+def ghost_bottom(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
@@ -33,7 +33,7 @@ def _neumann_bottom(eq, t, subdomain):
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
-def _neumann_top(eq, t, subdomain):
+def ghost_top(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
@@ -52,7 +52,7 @@ def _neumann_top(eq, t, subdomain):
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
-def _neumann_left(eq, t, subdomain):
+def ghost_left(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
@@ -70,8 +70,7 @@ def _neumann_left(eq, t, subdomain):
                 mapper[f] = -f.subs({xind: xind_target})
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
-# not sure if these are acc quite right for neumann pressure?  maybe it's not 2nd order?
-def _neumann_right(eq, t, subdomain):
+def ghost_right(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
@@ -90,7 +89,7 @@ def _neumann_right(eq, t, subdomain):
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
-def make_solver(nx, ny, conservative=True):
+def make_solver(nx, ny, re, conservative=True):
 
     # Adams-Bashforth 2 for convection, Crank-Nicolson for diffusion
     so = 2
@@ -253,8 +252,8 @@ def make_solver(nx, ny, conservative=True):
     x, y = grid.dimensions
     t = grid.stepping_dim
 
-    re = Constant(name='re', dtype=np.float64)
-    dt_c = Constant(name='dt_c', dtype=np.float64)
+    # The time step of u.dt, whose value is given to op.apply
+    dt = grid.time_dim.spacing
 
     # AB2 needs u and v at time levels n and n-1
     time_order = 2
@@ -276,36 +275,37 @@ def make_solver(nx, ny, conservative=True):
             un = Derivative(u, (y, 0), x0={y: y})
             vn = Derivative(v, (x, 0), x0={x: x})
             uu, vv, uv = uc**2, vc**2, un*vn
-            hu = (uu - uu.subs({x: x - hx}))/hx + (uv.subs({y: y + hy}) - uv)/hy
-            hv = (uv.subs({x: x + hx}) - uv)/hx + (vv - vv.subs({y: y - hy}))/hy
-            return hu, hv
-
-        hu, hv = flux(u, v)
-        hu_b, hv_b = flux(u.backward, v.backward)
-        conv_u = (3./2.)*hu - (1./2.)*hu_b
-        conv_v = (3./2.)*hv - (1./2.)*hv_b
+            H_u = (uu - uu.subs({x: x - hx}))/hx + (uv.subs({y: y + hy}) - uv)/hy
+            H_v = (uv.subs({x: x + hx}) - uv)/hx + (vv - vv.subs({y: y - hy}))/hy
+            return H_u, H_v
     else:
-        conv_u = (3./2.)*(u*u.dxc + v*u.dyc) - (1./2.)*(u.backward*u.backward.dxc + v.backward*u.backward.dyc)
-        conv_v = (3./2.)*(u*v.dxc + v*v.dyc) - (1./2.)*(u.backward*v.backward.dxc + v.backward*v.backward.dyc)
+        # Advective form
+        def flux(u, v):
+            return u*u.dxc + v*u.dyc, u*v.dxc + v*v.dyc
+
+    # The convective terms at time levels n and n-1
+    H_u, H_v = flux(u, v)
+    H_u_b, H_v_b = flux(u.backward, v.backward)
 
     # Diffusion, Crank-Nicolson
     diff_u = (1./(2.*re))*(u.dx2 + u.dy2) + (1./(2.*re))*(u.forward.dx2 + u.forward.dy2)
     diff_v = (1./(2.*re))*(v.dx2 + v.dy2) + (1./(2.*re))*(v.forward.dx2 + v.forward.dy2)
 
-    eq_u_tent = Eq(u.dt + conv_u, diff_u, subdomain=u_interior)
-    eq_v_tent = Eq(v.dt + conv_v, diff_v, subdomain=v_interior)
+    # The predictor
+    eq_u_tent = Eq(u.dt, -(3./2.)*H_u + (1./2.)*H_u_b + diff_u, subdomain=u_interior)
+    eq_v_tent = Eq(v.dt, -(3./2.)*H_v + (1./2.)*H_v_b + diff_v, subdomain=v_interior)
 
-    ux_cc = u.forward.dx(x0=x + x.spacing/2)
-    vy_cc = v.forward.dy(x0=y + y.spacing/2)
+    # Evaluated at the target phi, so the divergence is at the cell centres
+    div = u.forward.dx + v.forward.dy
 
-    eq_phi = Eq(phi.laplace, (1./dt_c)*(ux_cc + vy_cc), subdomain=phi_interior)
+    eq_phi = Eq(phi.laplace, (1./dt)*div, subdomain=phi_interior)
 
     # u BCs (tent)
     bc_tmp_u = Function(name='bc_tmp_u', grid=grid, space_order=so, staggered=y)
     bc_u_tent = [EssentialBC(u.forward, 0, subdomain=u_left_wall)]
     bc_u_tent += [EssentialBC(u.forward, 0, subdomain=u_right_wall)]
-    bc_u_tent += [_neumann_bottom(eq_u_tent, u, subdomain=u_bottom_row)]
-    bc_u_tent += [_neumann_top(eq_u_tent, u, subdomain=u_top_row)]
+    bc_u_tent += [ghost_bottom(eq_u_tent, u, subdomain=u_bottom_row)]
+    bc_u_tent += [ghost_top(eq_u_tent, u, subdomain=u_top_row)]
 
     u_tent_solve = petscsolve([eq_u_tent] + bc_u_tent, u.forward,
                               options_prefix='utent_solve',
@@ -314,8 +314,8 @@ def make_solver(nx, ny, conservative=True):
     # v BCs (tent)
     bc_v_tent = [EssentialBC(v.forward, 0, subdomain=v_top_wall)]
     bc_v_tent += [EssentialBC(v.forward, 0, subdomain=v_bottom_wall)]
-    bc_v_tent += [_neumann_left(eq_v_tent, v, subdomain=v_left_column)]
-    bc_v_tent += [_neumann_right(eq_v_tent, v, subdomain=v_right_column)]
+    bc_v_tent += [ghost_left(eq_v_tent, v, subdomain=v_left_column)]
+    bc_v_tent += [ghost_right(eq_v_tent, v, subdomain=v_right_column)]
 
     v_tent_solve = petscsolve([eq_v_tent] + bc_v_tent, v.forward,
                               options_prefix='vtent_solve',
@@ -323,40 +323,28 @@ def make_solver(nx, ny, conservative=True):
 
     # phi BCs, homogeneous Neumann on every wall. The system is then singular, with the
     # constants as its null space, which is passed to the solver
-    bc_phi = [_neumann_left(_neumann_top(eq_phi, phi, phi_top_left), phi, phi_top_left)]
-    bc_phi += [_neumann_top(eq_phi, phi, phi_top_row)]
-    bc_phi += [_neumann_right(_neumann_top(eq_phi, phi, phi_top_right), phi, phi_top_right)]
-    bc_phi += [_neumann_left(eq_phi, phi, phi_left_column)]
-    bc_phi += [_neumann_right(eq_phi, phi, phi_right_column)]
-    bc_phi += [_neumann_bottom(eq_phi, phi, phi_bottom_row)]
-    bc_phi += [_neumann_right(_neumann_bottom(eq_phi, phi, phi_bottom_right), phi, phi_bottom_right)]
-    bc_phi += [_neumann_left(_neumann_bottom(eq_phi, phi, phi_bottom_left), phi, phi_bottom_left)]
+    bc_phi = [ghost_left(ghost_top(eq_phi, phi, phi_top_left), phi, phi_top_left)]
+    bc_phi += [ghost_top(eq_phi, phi, phi_top_row)]
+    bc_phi += [ghost_right(ghost_top(eq_phi, phi, phi_top_right), phi, phi_top_right)]
+    bc_phi += [ghost_left(eq_phi, phi, phi_left_column)]
+    bc_phi += [ghost_right(eq_phi, phi, phi_right_column)]
+    bc_phi += [ghost_bottom(eq_phi, phi, phi_bottom_row)]
+    bc_phi += [ghost_right(ghost_bottom(eq_phi, phi, phi_bottom_right), phi, phi_bottom_right)]
+    bc_phi += [ghost_left(ghost_bottom(eq_phi, phi, phi_bottom_left), phi, phi_bottom_left)]
 
     pressure_solve = petscsolve([eq_phi] + bc_phi, phi,
                                 options_prefix='pressure_solve',
                                 nullspace=NullSpace(constant=True),
                                 solver_parameters={'ksp_type': 'cg', 'ksp_rtol': 1e-7})
 
-    # Velocity correction
-    update_u = Eq(u.forward, u.forward - dt_c*phi.dx, subdomain=u_interior)
-    update_v = Eq(v.forward, v.forward - dt_c*phi.dy, subdomain=v_interior)
+    # Velocity correction. Its stencil reaches no ghost points, so it is the same in the
+    # rows next to the walls, and the walls keep the values imposed in the predictor
+    update_u = [Eq(u.forward, u.forward - dt*phi.dx, subdomain=s)
+                for s in (u_interior, u_bottom_row, u_top_row)]
+    update_v = [Eq(v.forward, v.forward - dt*phi.dy, subdomain=s)
+                for s in (v_interior, v_left_column, v_right_column)]
 
-    bc_u = [Eq(u.forward, 0, subdomain=u_left_wall)]
-    bc_u += [Eq(u.forward, 0, subdomain=u_right_wall)]
-    bc_u += [_neumann_bottom(update_u, u, subdomain=u_bottom_row)]
-    bc_u += [_neumann_top(update_u, u, subdomain=u_top_row)]
-
-    bc_v = [Eq(v.forward, 0, subdomain=v_top_wall)]
-    bc_v += [Eq(v.forward, 0, subdomain=v_bottom_wall)]
-    bc_v += [_neumann_left(update_v, v, subdomain=v_left_column)]
-    bc_v += [_neumann_right(update_v, v, subdomain=v_right_column)]
-    
-    # from IPython import embed; embed()
-    exprs = ([u_tent_solve] +
-             [v_tent_solve] +
-             [pressure_solve] +
-             [update_u] + bc_u +
-             [update_v] + bc_v)
+    exprs = [u_tent_solve, v_tent_solve, pressure_solve] + update_u + update_v
 
     with switchconfig(language='petsc'):
         op = Operator(exprs)
@@ -394,8 +382,7 @@ def make_solver(nx, ny, conservative=True):
     eq_ghost_v = Eq(v, -v.subs({x + x.spacing/2: x - x.spacing/2}),
                  subdomain=v_ghost)
 
-    # TODO: fix the wall vorticity on the left and bottom walls. Fix with the same
-    # antisymmetric mirror on the left and bottom wall nodes.
+    # The ghosts beyond the left and bottom walls are added after the gather
     vorticity_eqn = Eq(vorticity, v.dx - u.dy)
     op_vorticity = Operator([eq_ghost_u, eq_ghost_v, vorticity_eqn])
 
@@ -412,7 +399,7 @@ def make_solver(nx, ny, conservative=True):
     x_coord = np.linspace(0, 1, nx)
     y_coord = np.linspace(0, 1, ny)
 
-    def run_cavity_flow(re_val, t_end=400.0, tol=1e-3, check_every=200, fixed=False):
+    def run_cavity_flow(t_end=400.0, tol=1e-3, check_every=200, fixed=False):
 
         # If fixed is True, run for exactly t_end time in a single op.apply(), otherwise chunk the run
         # and check convergence every check_every steps.
@@ -425,11 +412,9 @@ def make_solver(nx, ny, conservative=True):
         dx = 1./(nx - 1)
         dt_val = 0.5 * dx
 
-        re.data = np.float64(re_val)
-        dt_c.data = np.float64(dt_val)
         max_steps = int(t_end/dt_val)
 
-        print(f'Re={re_val}: dt={dt_val}, max_steps={max_steps}')
+        print(f'Re={re}: dt={dt_val}, max_steps={max_steps}')
 
         n_slots = time_order + 1
 
@@ -500,13 +485,23 @@ def make_solver(nx, ny, conservative=True):
         res = None
         if _my_rank == 0:
             prev = (tb - 1) % n_slots
-            res = max(np.abs(u_g[tb] - u_g[prev]).max(),
-                      np.abs(v_g[tb] - v_g[prev]).max())/dt_val
+            # Points inside the cavity only. The row of u above the lid and the column
+            # of v beyond the right wall hold ghost values written for the vorticity
+            res = max(np.abs(u_g[tb][:, :ny-1] - u_g[prev][:, :ny-1]).max(),
+                      np.abs(v_g[tb][:nx-1, :] - v_g[prev][:nx-1, :]).max())/dt_val
+
+        w = vorticity.data_gather(rank=0)
+        if _my_rank == 0:
+            # The ghosts beyond the left and bottom walls lie in the halo, which is never
+            # written, so their no slip values, -v and -u, are added to the vorticity here
+            dy = 1./(ny - 1)
+            w[0, :] += v_snap[0, :]/dx
+            w[:, 0] -= u_snap[:, 0]/dy
 
         return (x_coord.copy(), y_coord.copy(),
                 plotfunc_u.data_gather(rank=0),
                 plotfunc_v.data_gather(rank=0),
-                vorticity.data_gather(rank=0),
+                w,
                 stream.data_gather(rank=0),
                 _my_rank,
                 u_snap,
