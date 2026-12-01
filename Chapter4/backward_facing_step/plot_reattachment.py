@@ -28,8 +28,8 @@ computation = np.loadtxt('benchmarks/armaly_computation.csv', delimiter=',')
 computation = computation[computation[:, 0].argsort()]
 
 plt.figure(figsize=(6, 5))
-plt.plot(*experiment.T, 'ko', fillstyle='none', label='Armaly et al. (1983), experiment')
-plt.plot(*computation.T, 'k--', label='Armaly et al. (1983), computation')
+plt.plot(*experiment.T, 'ko', fillstyle='none', label='Armaly et al. (1983), experimental')
+plt.plot(*computation.T, 'k--', label='Armaly et al. (1983), computational')
 plt.plot(*kim_moin.T, 'k-', label='Kim and Moin (1985)')
 if runs:
     plt.plot(*np.array(runs).T, 'o', label='Devito')
