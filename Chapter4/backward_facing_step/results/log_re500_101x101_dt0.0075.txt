@@ -1,0 +1,474 @@
+Operator `kernel_init` ran in 0.03 s
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+Operator `Kernel` ran in 42.97 s
+t=1.500 step=200 residual=2.382e-01 Courant=0.113
+Operator `Kernel` ran in 43.51 s
+t=3.000 step=400 residual=3.753e-01 Courant=0.156
+Operator `Kernel` ran in 42.92 s
+t=4.500 step=600 residual=5.119e-01 Courant=0.229
+Operator `Kernel` ran in 43.18 s
+t=6.000 step=800 residual=6.281e-01 Courant=0.288
+Operator `Kernel` ran in 43.27 s
+t=7.500 step=1000 residual=6.321e-01 Courant=0.267
+Operator `Kernel` ran in 44.13 s
+t=9.000 step=1200 residual=5.315e-01 Courant=0.283
+Operator `Kernel` ran in 45.12 s
+t=10.500 step=1400 residual=4.304e-01 Courant=0.297
+Operator `Kernel` ran in 43.70 s
+t=12.000 step=1600 residual=3.823e-01 Courant=0.301
+Operator `Kernel` ran in 44.98 s
+t=13.500 step=1800 residual=3.382e-01 Courant=0.278
+Operator `Kernel` ran in 44.45 s
+t=15.000 step=2000 residual=2.807e-01 Courant=0.245
+Operator `Kernel` ran in 44.58 s
+t=16.500 step=2200 residual=2.307e-01 Courant=0.209
+Operator `Kernel` ran in 44.97 s
+t=18.000 step=2400 residual=1.890e-01 Courant=0.180
+Operator `Kernel` ran in 44.78 s
+t=19.500 step=2600 residual=1.538e-01 Courant=0.179
+Operator `Kernel` ran in 45.97 s
+t=21.000 step=2800 residual=1.163e-01 Courant=0.178
+Operator `Kernel` ran in 47.94 s
+t=22.500 step=3000 residual=8.584e-02 Courant=0.177
+Operator `Kernel` ran in 44.65 s
+t=24.000 step=3200 residual=7.307e-02 Courant=0.177
+Operator `Kernel` ran in 45.25 s
+t=25.500 step=3400 residual=6.470e-02 Courant=0.176
+Operator `Kernel` ran in 44.68 s
+t=27.000 step=3600 residual=5.673e-02 Courant=0.175
+Operator `Kernel` ran in 45.56 s
+t=28.500 step=3800 residual=5.942e-02 Courant=0.174
+Operator `Kernel` ran in 43.71 s
+t=30.000 step=4000 residual=5.815e-02 Courant=0.174
+Operator `Kernel` ran in 43.63 s
+t=31.500 step=4200 residual=1.652e-01 Courant=0.173
+Operator `Kernel` ran in 42.92 s
+t=33.000 step=4400 residual=2.098e-01 Courant=0.210
+Operator `Kernel` ran in 43.19 s
+t=34.500 step=4600 residual=1.030e-01 Courant=0.172
+Operator `Kernel` ran in 44.21 s
+t=36.000 step=4800 residual=5.534e-02 Courant=0.172
+Operator `Kernel` ran in 44.48 s
+t=37.500 step=5000 residual=5.569e-02 Courant=0.171
+Operator `Kernel` ran in 43.39 s
+t=39.000 step=5200 residual=2.759e-02 Courant=0.171
+Operator `Kernel` ran in 41.86 s
+t=40.500 step=5400 residual=1.061e-02 Courant=0.170
+Operator `Kernel` ran in 42.08 s
+t=42.000 step=5600 residual=5.837e-03 Courant=0.170
+Operator `Kernel` ran in 38.65 s
+t=43.500 step=5800 residual=4.118e-03 Courant=0.169
+Operator `Kernel` ran in 39.44 s
+t=45.000 step=6000 residual=3.296e-03 Courant=0.169
+Operator `Kernel` ran in 41.62 s
+t=46.500 step=6200 residual=3.044e-03 Courant=0.169
+Operator `Kernel` ran in 42.74 s
+t=48.000 step=6400 residual=2.777e-03 Courant=0.168
+Operator `Kernel` ran in 43.18 s
+t=49.500 step=6600 residual=2.474e-03 Courant=0.168
+Operator `Kernel` ran in 44.39 s
+t=51.000 step=6800 residual=2.135e-03 Courant=0.167
+Operator `Kernel` ran in 43.12 s
+t=52.500 step=7000 residual=1.916e-03 Courant=0.167
+Operator `Kernel` ran in 43.99 s
+t=54.000 step=7200 residual=1.695e-03 Courant=0.167
+Operator `Kernel` ran in 31.72 s
+t=55.500 step=7400 residual=1.439e-03 Courant=0.167
+Operator `Kernel` ran in 39.98 s
+t=57.000 step=7600 residual=1.340e-03 Courant=0.166
+Operator `Kernel` ran in 42.39 s
+t=58.500 step=7800 residual=1.271e-03 Courant=0.166
+Operator `Kernel` ran in 36.91 s
+t=60.000 step=8000 residual=1.208e-03 Courant=0.166
+Operator `Kernel` ran in 39.20 s
+t=61.500 step=8200 residual=1.151e-03 Courant=0.166
+Operator `Kernel` ran in 32.64 s
+t=63.000 step=8400 residual=1.093e-03 Courant=0.165
+Operator `Kernel` ran in 37.77 s
+t=64.500 step=8600 residual=1.036e-03 Courant=0.165
+Operator `Kernel` ran in 40.32 s
+t=66.000 step=8800 residual=9.841e-04 Courant=0.165
+Operator `Kernel` ran in 39.10 s
+t=67.500 step=9000 residual=9.359e-04 Courant=0.165
+Operator `Kernel` ran in 34.80 s
+t=69.000 step=9200 residual=8.898e-04 Courant=0.165
+Operator `Kernel` ran in 35.36 s
+t=70.500 step=9400 residual=8.455e-04 Courant=0.165
+Operator `Kernel` ran in 32.07 s
+t=72.000 step=9600 residual=8.035e-04 Courant=0.164
+Operator `Kernel` ran in 31.96 s
+t=73.500 step=9800 residual=7.636e-04 Courant=0.164
+Operator `Kernel` ran in 39.09 s
+t=75.000 step=10000 residual=7.258e-04 Courant=0.164
+Operator `Kernel` ran in 25.05 s
+t=76.500 step=10200 residual=6.900e-04 Courant=0.164
+Operator `Kernel` ran in 29.18 s
+t=78.000 step=10400 residual=6.559e-04 Courant=0.164
+Operator `Kernel` ran in 37.91 s
+t=79.500 step=10600 residual=6.235e-04 Courant=0.164
+Operator `Kernel` ran in 38.18 s
+t=81.000 step=10800 residual=5.927e-04 Courant=0.164
+Operator `Kernel` ran in 27.80 s
+t=82.500 step=11000 residual=5.635e-04 Courant=0.163
+Operator `Kernel` ran in 23.27 s
+t=84.000 step=11200 residual=5.357e-04 Courant=0.163
+Operator `Kernel` ran in 23.40 s
+t=85.500 step=11400 residual=5.093e-04 Courant=0.163
+Operator `Kernel` ran in 25.61 s
+t=87.000 step=11600 residual=4.842e-04 Courant=0.163
+Operator `Kernel` ran in 26.30 s
+t=88.500 step=11800 residual=4.603e-04 Courant=0.163
+Operator `Kernel` ran in 40.27 s
+t=90.000 step=12000 residual=4.377e-04 Courant=0.163
+Operator `Kernel` ran in 30.87 s
+t=91.500 step=12200 residual=4.161e-04 Courant=0.163
+Operator `Kernel` ran in 28.52 s
+t=93.000 step=12400 residual=3.957e-04 Courant=0.163
+Operator `Kernel` ran in 39.60 s
+t=94.500 step=12600 residual=3.762e-04 Courant=0.163
+Operator `Kernel` ran in 40.42 s
+t=96.000 step=12800 residual=3.577e-04 Courant=0.163
+Operator `Kernel` ran in 31.57 s
+t=97.500 step=13000 residual=3.401e-04 Courant=0.163
+Operator `Kernel` ran in 35.22 s
+t=99.000 step=13200 residual=3.234e-04 Courant=0.162
+Operator `Kernel` ran in 35.11 s
+t=100.500 step=13400 residual=3.075e-04 Courant=0.162
+Operator `Kernel` ran in 42.34 s
+t=102.000 step=13600 residual=2.924e-04 Courant=0.162
+Operator `Kernel` ran in 33.70 s
+t=103.500 step=13800 residual=2.781e-04 Courant=0.162
+Operator `Kernel` ran in 26.50 s
+t=105.000 step=14000 residual=2.645e-04 Courant=0.162
+Operator `Kernel` ran in 25.42 s
+t=106.500 step=14200 residual=2.516e-04 Courant=0.162
+Operator `Kernel` ran in 34.07 s
+t=108.000 step=14400 residual=2.392e-04 Courant=0.162
+Operator `Kernel` ran in 25.26 s
+t=109.500 step=14600 residual=2.275e-04 Courant=0.162
+Operator `Kernel` ran in 42.87 s
+t=111.000 step=14800 residual=2.164e-04 Courant=0.162
+Operator `Kernel` ran in 29.06 s
+t=112.500 step=15000 residual=2.058e-04 Courant=0.162
+Operator `Kernel` ran in 34.04 s
+t=114.000 step=15200 residual=1.958e-04 Courant=0.162
+Operator `Kernel` ran in 32.19 s
+t=115.500 step=15400 residual=1.862e-04 Courant=0.162
+Operator `Kernel` ran in 22.84 s
+t=117.000 step=15600 residual=1.771e-04 Courant=0.162
+Operator `Kernel` ran in 38.69 s
+t=118.500 step=15800 residual=1.685e-04 Courant=0.162
+Operator `Kernel` ran in 28.25 s
+t=120.000 step=16000 residual=1.602e-04 Courant=0.162
+Operator `Kernel` ran in 35.40 s
+t=121.500 step=16200 residual=1.524e-04 Courant=0.162
+Operator `Kernel` ran in 34.40 s
+t=123.000 step=16400 residual=1.450e-04 Courant=0.162
+Operator `Kernel` ran in 26.43 s
+t=124.500 step=16600 residual=1.379e-04 Courant=0.162
+Operator `Kernel` ran in 44.24 s
+t=126.000 step=16800 residual=1.311e-04 Courant=0.162
+Operator `Kernel` ran in 36.63 s
+t=127.500 step=17000 residual=1.247e-04 Courant=0.162
+Operator `Kernel` ran in 37.98 s
+t=129.000 step=17200 residual=1.186e-04 Courant=0.162
+Operator `Kernel` ran in 25.99 s
+t=130.500 step=17400 residual=1.128e-04 Courant=0.162
+Operator `Kernel` ran in 22.93 s
+t=132.000 step=17600 residual=1.073e-04 Courant=0.162
+Operator `Kernel` ran in 22.81 s
+t=133.500 step=17800 residual=1.021e-04 Courant=0.162
+Operator `Kernel` ran in 26.91 s
+t=135.000 step=18000 residual=9.711e-05 Courant=0.162
+Operator `Kernel` ran in 30.65 s
+t=136.500 step=18200 residual=9.237e-05 Courant=0.162
+Operator `Kernel` ran in 43.05 s
+t=138.000 step=18400 residual=8.786e-05 Courant=0.162
+Operator `Kernel` ran in 39.14 s
+t=139.500 step=18600 residual=8.357e-05 Courant=0.162
+Operator `Kernel` ran in 26.45 s
+t=141.000 step=18800 residual=7.949e-05 Courant=0.162
+Operator `Kernel` ran in 23.16 s
+t=142.500 step=19000 residual=7.561e-05 Courant=0.162
+Operator `Kernel` ran in 29.52 s
+t=144.000 step=19200 residual=7.192e-05 Courant=0.162
+Operator `Kernel` ran in 39.37 s
+t=145.500 step=19400 residual=6.841e-05 Courant=0.162
+Operator `Kernel` ran in 42.54 s
+t=147.000 step=19600 residual=6.507e-05 Courant=0.162
+Operator `Kernel` ran in 27.13 s
+t=148.500 step=19800 residual=6.190e-05 Courant=0.162
+Operator `Kernel` ran in 23.06 s
+t=150.000 step=20000 residual=5.888e-05 Courant=0.162
+Operator `Kernel` ran in 22.88 s
+t=151.500 step=20200 residual=5.600e-05 Courant=0.162
+Operator `Kernel` ran in 22.98 s
+t=153.000 step=20400 residual=5.327e-05 Courant=0.162
+Operator `Kernel` ran in 22.93 s
+t=154.500 step=20600 residual=5.067e-05 Courant=0.162
+Operator `Kernel` ran in 22.92 s
+t=156.000 step=20800 residual=4.820e-05 Courant=0.162
+Operator `Kernel` ran in 28.59 s
+t=157.500 step=21000 residual=4.585e-05 Courant=0.162
+Operator `Kernel` ran in 25.15 s
+t=159.000 step=21200 residual=4.361e-05 Courant=0.161
+Operator `Kernel` ran in 31.63 s
+t=160.500 step=21400 residual=4.148e-05 Courant=0.161
+Operator `Kernel` ran in 40.05 s
+t=162.000 step=21600 residual=3.946e-05 Courant=0.161
+Operator `Kernel` ran in 24.26 s
+t=163.500 step=21800 residual=3.753e-05 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=165.000 step=22000 residual=3.570e-05 Courant=0.161
+Operator `Kernel` ran in 37.01 s
+t=166.500 step=22200 residual=3.396e-05 Courant=0.161
+Operator `Kernel` ran in 22.84 s
+t=168.000 step=22400 residual=3.230e-05 Courant=0.161
+Operator `Kernel` ran in 33.21 s
+t=169.500 step=22600 residual=3.073e-05 Courant=0.161
+Operator `Kernel` ran in 36.13 s
+t=171.000 step=22800 residual=2.923e-05 Courant=0.161
+Operator `Kernel` ran in 35.62 s
+t=172.500 step=23000 residual=2.780e-05 Courant=0.161
+Operator `Kernel` ran in 34.80 s
+t=174.000 step=23200 residual=2.645e-05 Courant=0.161
+Operator `Kernel` ran in 28.28 s
+t=175.500 step=23400 residual=2.516e-05 Courant=0.161
+Operator `Kernel` ran in 24.80 s
+t=177.000 step=23600 residual=2.393e-05 Courant=0.161
+Operator `Kernel` ran in 22.93 s
+t=178.500 step=23800 residual=2.276e-05 Courant=0.161
+Operator `Kernel` ran in 23.53 s
+t=180.000 step=24000 residual=2.165e-05 Courant=0.161
+Operator `Kernel` ran in 33.25 s
+t=181.500 step=24200 residual=2.059e-05 Courant=0.161
+Operator `Kernel` ran in 23.44 s
+t=183.000 step=24400 residual=1.959e-05 Courant=0.161
+Operator `Kernel` ran in 35.50 s
+t=184.500 step=24600 residual=1.863e-05 Courant=0.161
+Operator `Kernel` ran in 42.81 s
+t=186.000 step=24800 residual=1.773e-05 Courant=0.161
+Operator `Kernel` ran in 24.94 s
+t=187.500 step=25000 residual=1.686e-05 Courant=0.161
+Operator `Kernel` ran in 22.69 s
+t=189.000 step=25200 residual=1.604e-05 Courant=0.161
+Operator `Kernel` ran in 23.33 s
+t=190.500 step=25400 residual=1.526e-05 Courant=0.161
+Operator `Kernel` ran in 29.79 s
+t=192.000 step=25600 residual=1.451e-05 Courant=0.161
+Operator `Kernel` ran in 39.06 s
+t=193.500 step=25800 residual=1.380e-05 Courant=0.161
+Operator `Kernel` ran in 23.34 s
+t=195.000 step=26000 residual=1.313e-05 Courant=0.161
+Operator `Kernel` ran in 22.75 s
+t=196.500 step=26200 residual=1.249e-05 Courant=0.161
+Operator `Kernel` ran in 23.41 s
+t=198.000 step=26400 residual=1.188e-05 Courant=0.161
+Operator `Kernel` ran in 22.95 s
+t=199.500 step=26600 residual=1.130e-05 Courant=0.161
+Operator `Kernel` ran in 22.91 s
+t=201.000 step=26800 residual=1.075e-05 Courant=0.161
+Operator `Kernel` ran in 22.85 s
+t=202.500 step=27000 residual=1.023e-05 Courant=0.161
+Operator `Kernel` ran in 22.77 s
+t=204.000 step=27200 residual=9.727e-06 Courant=0.161
+Operator `Kernel` ran in 22.76 s
+t=205.500 step=27400 residual=9.253e-06 Courant=0.161
+Operator `Kernel` ran in 23.10 s
+t=207.000 step=27600 residual=8.802e-06 Courant=0.161
+Operator `Kernel` ran in 23.15 s
+t=208.500 step=27800 residual=8.372e-06 Courant=0.161
+Operator `Kernel` ran in 23.25 s
+t=210.000 step=28000 residual=7.964e-06 Courant=0.161
+Operator `Kernel` ran in 22.91 s
+t=211.500 step=28200 residual=7.576e-06 Courant=0.161
+Operator `Kernel` ran in 22.89 s
+t=213.000 step=28400 residual=7.206e-06 Courant=0.161
+Operator `Kernel` ran in 22.92 s
+t=214.500 step=28600 residual=6.855e-06 Courant=0.161
+Operator `Kernel` ran in 22.95 s
+t=216.000 step=28800 residual=6.520e-06 Courant=0.161
+Operator `Kernel` ran in 22.94 s
+t=217.500 step=29000 residual=6.202e-06 Courant=0.161
+Operator `Kernel` ran in 23.01 s
+t=219.000 step=29200 residual=5.900e-06 Courant=0.161
+Operator `Kernel` ran in 22.85 s
+t=220.500 step=29400 residual=5.612e-06 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=222.000 step=29600 residual=5.338e-06 Courant=0.161
+Operator `Kernel` ran in 22.87 s
+t=223.500 step=29800 residual=5.078e-06 Courant=0.161
+Operator `Kernel` ran in 22.87 s
+t=225.000 step=30000 residual=4.830e-06 Courant=0.161
+Operator `Kernel` ran in 22.91 s
+t=226.500 step=30200 residual=4.595e-06 Courant=0.161
+Operator `Kernel` ran in 22.87 s
+t=228.000 step=30400 residual=4.371e-06 Courant=0.161
+Operator `Kernel` ran in 23.02 s
+t=229.500 step=30600 residual=4.158e-06 Courant=0.161
+Operator `Kernel` ran in 23.04 s
+t=231.000 step=30800 residual=3.955e-06 Courant=0.161
+Operator `Kernel` ran in 22.99 s
+t=232.500 step=31000 residual=3.762e-06 Courant=0.161
+Operator `Kernel` ran in 22.77 s
+t=234.000 step=31200 residual=3.578e-06 Courant=0.161
+Operator `Kernel` ran in 23.01 s
+t=235.500 step=31400 residual=3.404e-06 Courant=0.161
+Operator `Kernel` ran in 22.94 s
+t=237.000 step=31600 residual=3.238e-06 Courant=0.161
+Operator `Kernel` ran in 22.89 s
+t=238.500 step=31800 residual=3.080e-06 Courant=0.161
+Operator `Kernel` ran in 22.88 s
+t=240.000 step=32000 residual=2.930e-06 Courant=0.161
+Operator `Kernel` ran in 22.82 s
+t=241.500 step=32200 residual=2.787e-06 Courant=0.161
+Operator `Kernel` ran in 22.88 s
+t=243.000 step=32400 residual=2.651e-06 Courant=0.161
+Operator `Kernel` ran in 22.86 s
+t=244.500 step=32600 residual=2.522e-06 Courant=0.161
+Operator `Kernel` ran in 23.08 s
+t=246.000 step=32800 residual=2.399e-06 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=247.500 step=33000 residual=2.282e-06 Courant=0.161
+Operator `Kernel` ran in 22.81 s
+t=249.000 step=33200 residual=2.171e-06 Courant=0.161
+Operator `Kernel` ran in 22.89 s
+t=250.500 step=33400 residual=2.065e-06 Courant=0.161
+Operator `Kernel` ran in 22.83 s
+t=252.000 step=33600 residual=1.964e-06 Courant=0.161
+Operator `Kernel` ran in 22.65 s
+t=253.500 step=33800 residual=1.868e-06 Courant=0.161
+Operator `Kernel` ran in 22.74 s
+t=255.000 step=34000 residual=1.777e-06 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=256.500 step=34200 residual=1.690e-06 Courant=0.161
+Operator `Kernel` ran in 22.74 s
+t=258.000 step=34400 residual=1.608e-06 Courant=0.161
+Operator `Kernel` ran in 22.82 s
+t=259.500 step=34600 residual=1.530e-06 Courant=0.161
+Operator `Kernel` ran in 23.08 s
+t=261.000 step=34800 residual=1.455e-06 Courant=0.161
+Operator `Kernel` ran in 22.96 s
+t=262.500 step=35000 residual=1.384e-06 Courant=0.161
+Operator `Kernel` ran in 22.89 s
+t=264.000 step=35200 residual=1.317e-06 Courant=0.161
+Operator `Kernel` ran in 22.94 s
+t=265.500 step=35400 residual=1.252e-06 Courant=0.161
+Operator `Kernel` ran in 22.72 s
+t=267.000 step=35600 residual=1.191e-06 Courant=0.161
+Operator `Kernel` ran in 22.86 s
+t=268.500 step=35800 residual=1.133e-06 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=270.000 step=36000 residual=1.078e-06 Courant=0.161
+Operator `Kernel` ran in 22.76 s
+t=271.500 step=36200 residual=1.025e-06 Courant=0.161
+Operator `Kernel` ran in 22.88 s
+t=273.000 step=36400 residual=9.753e-07 Courant=0.161
+Operator `Kernel` ran in 22.86 s
+t=274.500 step=36600 residual=9.278e-07 Courant=0.161
+Operator `Kernel` ran in 22.85 s
+t=276.000 step=36800 residual=8.825e-07 Courant=0.161
+Operator `Kernel` ran in 22.66 s
+t=277.500 step=37000 residual=8.395e-07 Courant=0.161
+Operator `Kernel` ran in 22.86 s
+t=279.000 step=37200 residual=7.985e-07 Courant=0.161
+Operator `Kernel` ran in 22.68 s
+t=280.500 step=37400 residual=7.596e-07 Courant=0.161
+Operator `Kernel` ran in 22.82 s
+t=282.000 step=37600 residual=7.225e-07 Courant=0.161
+Operator `Kernel` ran in 22.47 s
+t=283.500 step=37800 residual=6.873e-07 Courant=0.161
+Operator `Kernel` ran in 22.55 s
+t=285.000 step=38000 residual=6.538e-07 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=286.500 step=38200 residual=6.219e-07 Courant=0.161
+Operator `Kernel` ran in 22.44 s
+t=288.000 step=38400 residual=5.916e-07 Courant=0.161
+Operator `Kernel` ran in 22.80 s
+t=289.500 step=38600 residual=5.627e-07 Courant=0.161
+Operator `Kernel` ran in 22.75 s
+t=291.000 step=38800 residual=5.353e-07 Courant=0.161
+Operator `Kernel` ran in 22.58 s
+t=292.500 step=39000 residual=5.092e-07 Courant=0.161
+Operator `Kernel` ran in 22.54 s
+t=294.000 step=39200 residual=4.844e-07 Courant=0.161
+Operator `Kernel` ran in 22.40 s
+t=295.500 step=39400 residual=4.607e-07 Courant=0.161
+Operator `Kernel` ran in 22.49 s
+t=297.000 step=39600 residual=4.383e-07 Courant=0.161
+Operator `Kernel` ran in 22.74 s
+t=298.500 step=39800 residual=4.169e-07 Courant=0.161
+Operator `Kernel` ran in 22.28 s
+t=300.000 step=40000 residual=3.966e-07 Courant=0.161
+Operator `Kernel` ran in 22.42 s
+t=301.500 step=40200 residual=3.772e-07 Courant=0.161
+Operator `Kernel` ran in 22.77 s
+t=303.000 step=40400 residual=3.588e-07 Courant=0.161
+Operator `Kernel` ran in 22.70 s
+t=304.500 step=40600 residual=3.413e-07 Courant=0.161
+Operator `Kernel` ran in 22.61 s
+t=306.000 step=40800 residual=3.247e-07 Courant=0.161
+Operator `Kernel` ran in 22.97 s
+t=307.500 step=41000 residual=3.088e-07 Courant=0.161
+Operator `Kernel` ran in 22.42 s
+t=309.000 step=41200 residual=2.938e-07 Courant=0.161
+Operator `Kernel` ran in 22.79 s
+t=310.500 step=41400 residual=2.795e-07 Courant=0.161
+Operator `Kernel` ran in 22.72 s
+t=312.000 step=41600 residual=2.658e-07 Courant=0.161
+Operator `Kernel` ran in 22.59 s
+t=313.500 step=41800 residual=2.529e-07 Courant=0.161
+Operator `Kernel` ran in 22.79 s
+t=315.000 step=42000 residual=2.405e-07 Courant=0.161
+Operator `Kernel` ran in 22.64 s
+t=316.500 step=42200 residual=2.288e-07 Courant=0.161
+Operator `Kernel` ran in 22.76 s
+t=318.000 step=42400 residual=2.176e-07 Courant=0.161
+Operator `Kernel` ran in 22.65 s
+t=319.500 step=42600 residual=2.070e-07 Courant=0.161
+Operator `Kernel` ran in 22.54 s
+t=321.000 step=42800 residual=1.969e-07 Courant=0.161
+Operator `Kernel` ran in 22.42 s
+t=322.500 step=43000 residual=1.873e-07 Courant=0.161
+Operator `Kernel` ran in 22.90 s
+t=324.000 step=43200 residual=1.782e-07 Courant=0.161
+Operator `Kernel` ran in 22.73 s
+t=325.500 step=43400 residual=1.695e-07 Courant=0.161
+Operator `Kernel` ran in 22.43 s
+t=327.000 step=43600 residual=1.612e-07 Courant=0.161
+Operator `Kernel` ran in 22.75 s
+t=328.500 step=43800 residual=1.534e-07 Courant=0.161
+Operator `Kernel` ran in 22.64 s
+t=330.000 step=44000 residual=1.459e-07 Courant=0.161
+Operator `Kernel` ran in 22.58 s
+t=331.500 step=44200 residual=1.388e-07 Courant=0.161
+Operator `Kernel` ran in 22.72 s
+t=333.000 step=44400 residual=1.320e-07 Courant=0.161
+Operator `Kernel` ran in 22.71 s
+t=334.500 step=44600 residual=1.256e-07 Courant=0.161
+Operator `Kernel` ran in 22.31 s
+t=336.000 step=44800 residual=1.195e-07 Courant=0.161
+Operator `Kernel` ran in 22.62 s
+t=337.500 step=45000 residual=1.136e-07 Courant=0.161
+Operator `Kernel` ran in 22.47 s
+t=339.000 step=45200 residual=1.081e-07 Courant=0.161
+Operator `Kernel` ran in 22.44 s
+t=340.500 step=45400 residual=1.028e-07 Courant=0.161
+Operator `Kernel` ran in 22.71 s
+t=342.000 step=45600 residual=9.780e-08 Courant=0.161
+{'re': 500, 'nx': 101, 'ny': 101, 'tol': 1e-07, 'x_r': 9.80195444435005, 'upper_start': 7.989180028133829, 'upper_end': 13.692082765655162, 'upper_length': 5.702902737521333, 'max_div': 1.1657341758564144e-14, 'flow_rate': 0.5001, 'flow_rate_diff': 7.993605777301127e-15, 'outflow_diff': 0.013447267999392443, 'dt': 0.0075, 'steps': 45600, 't': 342.0, 'residual': 9.780001993438722e-08, 'courant_max': 0.30115210954309035}
+Operator `kernel_finalize` ran in 0.01 s

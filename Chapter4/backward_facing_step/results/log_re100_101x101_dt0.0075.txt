@@ -1,0 +1,70 @@
+Operator `kernel_init` ran in 0.04 s
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+Operator `Kernel` ran in 38.63 s
+t=1.500 step=200 residual=3.038e-01 Courant=0.191
+Operator `Kernel` ran in 43.99 s
+t=3.000 step=400 residual=1.853e-01 Courant=0.199
+Operator `Kernel` ran in 43.56 s
+t=4.500 step=600 residual=1.031e-01 Courant=0.196
+Operator `Kernel` ran in 43.91 s
+t=6.000 step=800 residual=5.476e-02 Courant=0.199
+Operator `Kernel` ran in 44.36 s
+t=7.500 step=1000 residual=2.876e-02 Courant=0.200
+Operator `Kernel` ran in 43.18 s
+t=9.000 step=1200 residual=1.530e-02 Courant=0.201
+Operator `Kernel` ran in 45.08 s
+t=10.500 step=1400 residual=8.106e-03 Courant=0.201
+Operator `Kernel` ran in 44.79 s
+t=12.000 step=1600 residual=4.292e-03 Courant=0.201
+Operator `Kernel` ran in 44.88 s
+t=13.500 step=1800 residual=2.286e-03 Courant=0.202
+Operator `Kernel` ran in 44.27 s
+t=15.000 step=2000 residual=1.218e-03 Courant=0.202
+Operator `Kernel` ran in 44.83 s
+t=16.500 step=2200 residual=6.491e-04 Courant=0.202
+Operator `Kernel` ran in 45.47 s
+t=18.000 step=2400 residual=3.477e-04 Courant=0.202
+Operator `Kernel` ran in 43.76 s
+t=19.500 step=2600 residual=1.872e-04 Courant=0.202
+Operator `Kernel` ran in 44.89 s
+t=21.000 step=2800 residual=1.014e-04 Courant=0.202
+Operator `Kernel` ran in 48.47 s
+t=22.500 step=3000 residual=5.522e-05 Courant=0.202
+Operator `Kernel` ran in 45.14 s
+t=24.000 step=3200 residual=3.021e-05 Courant=0.202
+Operator `Kernel` ran in 45.46 s
+t=25.500 step=3400 residual=1.657e-05 Courant=0.202
+Operator `Kernel` ran in 44.47 s
+t=27.000 step=3600 residual=9.190e-06 Courant=0.202
+Operator `Kernel` ran in 45.44 s
+t=28.500 step=3800 residual=4.996e-06 Courant=0.202
+Operator `Kernel` ran in 44.25 s
+t=30.000 step=4000 residual=2.747e-06 Courant=0.202
+Operator `Kernel` ran in 43.69 s
+t=31.500 step=4200 residual=1.510e-06 Courant=0.202
+Operator `Kernel` ran in 45.42 s
+t=33.000 step=4400 residual=8.309e-07 Courant=0.202
+Operator `Kernel` ran in 43.22 s
+t=34.500 step=4600 residual=4.580e-07 Courant=0.202
+Operator `Kernel` ran in 43.32 s
+t=36.000 step=4800 residual=2.583e-07 Courant=0.202
+Operator `Kernel` ran in 43.70 s
+t=37.500 step=5000 residual=1.430e-07 Courant=0.202
+Operator `Kernel` ran in 44.22 s
+t=39.000 step=5200 residual=7.827e-08 Courant=0.202
+{'re': 100, 'nx': 101, 'ny': 101, 'tol': 1e-07, 'x_r': 3.2498485648480453, 'upper_start': None, 'upper_end': None, 'upper_length': None, 'max_div': 4.622685697772133e-14, 'flow_rate': 0.5001, 'flow_rate_diff': 7.294165271787278e-14, 'outflow_diff': 0.0002901734487595429, 'dt': 0.0075, 'steps': 5200, 't': 39.0, 'residual': 7.826708170455277e-08, 'courant_max': 0.20157509256255188}
+Operator `kernel_finalize` ran in 0.01 s
