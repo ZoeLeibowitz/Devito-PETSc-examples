@@ -362,28 +362,12 @@ def make_solver(nx, ny, re):
     with switchconfig(language='petsc'):
         op = Operator(exprs)
 
-    plotfunc_u = Function(name='plotfunc_u', grid=grid, space_order=so,
-                          staggered=NODE)
-    plotfunc_v = Function(name='plotfunc_v', grid=grid, space_order=so,
-                          staggered=NODE)
-    
     vorticity = Function(name='vorticity', grid=grid, space_order=so,
                         staggered=NODE)
     
     stream = Function(name='psi', grid=grid, space_order=so,
                          staggered=NODE)
     
-
-    border_u = Border(grid, 1, dims={x: x, y: 'left'}, name='border_u')
-    eq_interp_u = Eq(plotfunc_u, u, subdomain=grid.interior)
-    border_lid = Border(grid, 1, dims={y: 'right'}, name='border_lid')
-    eq_interp_u = [eq_interp_u] + [Eq(plotfunc_u, 0, subdomain=border_u)] + [Eq(plotfunc_u, 1, subdomain=border_lid)]
-    op_interp_u = Operator(eq_interp_u)
-
-    border_v = Border(grid, 1, name='border_v')
-    eq_interp_v = Eq(plotfunc_v, v, subdomain=grid.interior)
-    eq_interp_v = [eq_interp_v] + [Eq(plotfunc_v, 0, subdomain=border_v)]
-    op_interp_v = Operator(eq_interp_v)
 
     # Ghost values outside the cavity, 2 - u in the row of u above the lid and -v in the
     # column of v beyond the right wall. Only needed for vorticity post processing
@@ -431,8 +415,6 @@ def make_solver(nx, ny, re):
         print(f'completed t_end={t_end} ({max_steps} steps)')
         tb = max_steps % n_slots
 
-        op_interp_u(time_M=tb)
-        op_interp_v(time_M=tb)
         op_vorticity.apply(time_M=tb)
         op_stream.apply(time_M=tb)
     
@@ -473,8 +455,6 @@ def make_solver(nx, ny, re):
             w[:, 0] -= u_snap[:, 0]/dy
 
         return (x_coord.copy(), y_coord.copy(),
-                plotfunc_u.data_gather(rank=0),
-                plotfunc_v.data_gather(rank=0),
                 w,
                 stream.data_gather(rank=0),
                 _my_rank,

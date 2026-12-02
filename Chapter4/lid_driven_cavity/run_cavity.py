@@ -26,13 +26,13 @@ def run(re_val, n):
 
     # Run the solver and return the fields and primary vortex
     solve = make_solver(nx=n, ny=n, re=re_val)
-    x, y, u, v, omega, psi, rank, u_stag, v_stag, res = solve(t_end=T[re_val])
+    x, y, omega, psi, rank, u_stag, v_stag, res = solve(t_end=T[re_val])
     if rank != 0:
         return None
     if res > TOL:
         print(f'Re={re_val}, n={n} not at steady state, residual {res} > {TOL}')
-    fields = dict(x=x, y=y, u=np.asarray(u), v=np.asarray(v), omega=np.asarray(omega),
-                  psi=np.asarray(psi), u_stag=np.asarray(u_stag), v_stag=np.asarray(v_stag))
+    fields = dict(x=x, y=y, omega=np.asarray(omega), psi=np.asarray(psi),
+                  u_stag=np.asarray(u_stag), v_stag=np.asarray(v_stag))
     info = dict(re=re_val, n=n, T=T[re_val], residual=float(res),
                 **primary_vortex(x, y, fields['psi'], fields['omega']))
     return fields, info
