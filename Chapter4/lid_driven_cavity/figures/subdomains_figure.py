@@ -1,5 +1,9 @@
 # The SubDomains of u, v and phi in the lid driven cavity, one figure each
 
+# Used claude to generate the figure from my drawings on paper. subdomains for u included
+# in thesis - other two for personal reference
+
+
 from pathlib import Path
 
 import numpy as np
