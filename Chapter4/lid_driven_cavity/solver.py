@@ -2,7 +2,7 @@ import os
 import numpy as np
 
 from devito import (Grid, TimeFunction, Function, Eq, Operator, Border,
-                    configuration, SubDomain, NODE, Derivative, switchconfig, solve)
+                    configuration, SubDomain, NODE, Derivative, switchconfig)
 from devito.symbolics import retrieve_functions
 from devito.petsc import petscsolve, EssentialBC, NullSpace
 from devito.petsc.initialize import PetscInitialize
@@ -14,22 +14,30 @@ os.environ['CC'] = 'mpicc'
 PetscInitialize()
 
 
+# Each helper replaces the points that a stencil reaches beyond a boundary with their
+# mirror image across it. A copy gives a zero normal derivative and a negated copy a
+# zero value
+
+
 def ghost_bottom(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
     rhs = rhs._eval_at(t).evaluate
-    
+
     funcs = retrieve_functions(lhs - rhs)
-    yind_target = t.indices[-1]
+    y = t.dimensions[-1]
+    # The wall is half a grid spacing below the first u and phi points
+    boundary = y
     mapper = {}
     for f in funcs:
         yind = f.indices[-1]
-        if (yind - yind_target).as_coeff_Mul()[0] < 0:
+        if (yind - boundary).as_coeff_Mul()[0] < 0:
+            mirror = f.subs({yind: 2*boundary - yind})
             if f.name == 'phi':
-                mapper[f] = f.subs({yind: yind_target})
-            if f.name == 'u' or f.name == 'plotfunc_u':
-                mapper[f] = -f.subs({yind: yind_target})
+                mapper[f] = mirror
+            if f.name == 'u':
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
@@ -40,15 +48,18 @@ def ghost_top(eq, t, subdomain):
     rhs = rhs._eval_at(t).evaluate
 
     funcs = retrieve_functions(lhs - rhs)
-    yind_target = t.indices[-1]
+    y = t.dimensions[-1]
+    # The lid, where u = 1, is half a grid spacing above the last u and phi points
+    boundary = y + y.spacing
     mapper = {}
     for f in funcs:
         yind = f.indices[-1]
-        if (yind - yind_target).as_coeff_Mul()[0] > 0:
+        if (yind - boundary).as_coeff_Mul()[0] > 0:
+            mirror = f.subs({yind: 2*boundary - yind})
             if f.name == 'phi':
-                mapper[f] = f.subs({yind: yind_target})
+                mapper[f] = mirror
             if f.name == 'u':
-                mapper[f] = 2 - f.subs({yind: yind_target})
+                mapper[f] = 2 - mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
@@ -59,16 +70,20 @@ def ghost_left(eq, t, subdomain):
     rhs = rhs._eval_at(t).evaluate
 
     funcs = retrieve_functions(lhs - rhs)
-    xind_target = t.indices[-2]
+    x = t.dimensions[-2]
+    # The wall is half a grid spacing left of the first v and phi points
+    boundary = x
     mapper = {}
     for f in funcs:
         xind = f.indices[-2]
-        if (xind - xind_target).as_coeff_Mul()[0] < 0:
+        if (xind - boundary).as_coeff_Mul()[0] < 0:
+            mirror = f.subs({xind: 2*boundary - xind})
             if f.name == 'phi':
-                mapper[f] = f.subs({xind: xind_target})
-            if f.name == 'v' or f.name == 'plotfunc_v':
-                mapper[f] = -f.subs({xind: xind_target})
+                mapper[f] = mirror
+            if f.name == 'v':
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
+
 
 def ghost_right(eq, t, subdomain):
 
@@ -77,22 +92,29 @@ def ghost_right(eq, t, subdomain):
     rhs = rhs._eval_at(t).evaluate
 
     funcs = retrieve_functions(lhs - rhs)
-    xind_target = t.indices[-2]
+    x = t.dimensions[-2]
+    # The wall is half a grid spacing right of the last v and phi points
+    boundary = x + x.spacing
     mapper = {}
     for f in funcs:
         xind = f.indices[-2]
-        if (xind - xind_target).as_coeff_Mul()[0] > 0:
+        if (xind - boundary).as_coeff_Mul()[0] > 0:
+            mirror = f.subs({xind: 2*boundary - xind})
             if f.name == 'phi':
-                mapper[f] = f.subs({xind: xind_target})
+                mapper[f] = mirror
             if f.name == 'v':
-                mapper[f] = -f.subs({xind: xind_target})
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
-def make_solver(nx, ny, re, conservative=True):
+def make_solver(nx, ny, re):
 
     # Adams-Bashforth 2 for convection, Crank-Nicolson for diffusion
     so = 2
+
+    # The cavity is the unit square
+    x_extent = 1.
+    y_extent = 1.
 
     class PhiTopLeft(SubDomain):
         name = 'phi_top_left'
@@ -220,7 +242,7 @@ def make_solver(nx, ny, re, conservative=True):
             x, y = dimensions
             return {x: ('right', 1), y: y}
 
-    grid = Grid(shape=(nx, ny), extent=(1., 1.), dtype=np.float64)
+    grid = Grid(shape=(nx, ny), extent=(x_extent, y_extent), dtype=np.float64)
 
     # SubDomains of phi
     phi_interior = PhiInterior(grid=grid)
@@ -250,7 +272,6 @@ def make_solver(nx, ny, re, conservative=True):
     v_ghost = VGhost(grid=grid)
 
     x, y = grid.dimensions
-    t = grid.stepping_dim
 
     # The time step of u.dt, whose value is given to op.apply
     dt = grid.time_dim.spacing
@@ -262,26 +283,19 @@ def make_solver(nx, ny, re, conservative=True):
     v = TimeFunction(name='v', grid=grid, space_order=so, time_order=time_order, staggered=x)
     phi = Function(name='phi', grid=grid, space_order=so, staggered=(x, y))
 
-    # Convection
-    if conservative:
-        # Conservative form ... Each velocity is
-        # interpolated to the cell centres (CELL, where phi is stored) and to the grid
-        # nodes (NODE). A zeroth order Derivative with x0 does this.
-        hx, hy = x.spacing, y.spacing
+    # Convection in the conservative form. The zeroth order Derivatives average each
+    # velocity to the cell centres (uc, vc) and to the nodes (un, vn)
+    hx, hy = x.spacing, y.spacing
 
-        def flux(u, v):
-            uc = Derivative(u, (x, 0), x0={x: x + hx/2})
-            vc = Derivative(v, (y, 0), x0={y: y + hy/2})
-            un = Derivative(u, (y, 0), x0={y: y})
-            vn = Derivative(v, (x, 0), x0={x: x})
-            uu, vv, uv = uc**2, vc**2, un*vn
-            H_u = (uu - uu.subs({x: x - hx}))/hx + (uv.subs({y: y + hy}) - uv)/hy
-            H_v = (uv.subs({x: x + hx}) - uv)/hx + (vv - vv.subs({y: y - hy}))/hy
-            return H_u, H_v
-    else:
-        # Advective form
-        def flux(u, v):
-            return u*u.dxc + v*u.dyc, u*v.dxc + v*v.dyc
+    def flux(u, v):
+        uc = Derivative(u, (x, 0), x0={x: x + hx/2})
+        vc = Derivative(v, (y, 0), x0={y: y + hy/2})
+        un = Derivative(u, (y, 0), x0={y: y})
+        vn = Derivative(v, (x, 0), x0={x: x})
+        uu, vv, uv = uc**2, vc**2, un*vn
+        H_u = (uu - uu.subs({x: x - hx}))/hx + (uv.subs({y: y + hy}) - uv)/hy
+        H_v = (uv.subs({x: x + hx}) - uv)/hx + (vv - vv.subs({y: y - hy}))/hy
+        return H_u, H_v
 
     # The convective terms at time levels n and n-1
     H_u, H_v = flux(u, v)
@@ -301,7 +315,6 @@ def make_solver(nx, ny, re, conservative=True):
     eq_phi = Eq(phi.laplace, (1./dt)*div, subdomain=phi_interior)
 
     # u BCs (tent)
-    bc_tmp_u = Function(name='bc_tmp_u', grid=grid, space_order=so, staggered=y)
     bc_u_tent = [EssentialBC(u.forward, 0, subdomain=u_left_wall)]
     bc_u_tent += [EssentialBC(u.forward, 0, subdomain=u_right_wall)]
     bc_u_tent += [ghost_bottom(eq_u_tent, u, subdomain=u_bottom_row)]
@@ -348,9 +361,6 @@ def make_solver(nx, ny, re, conservative=True):
 
     with switchconfig(language='petsc'):
         op = Operator(exprs)
-        # print(op.ccode)
-
-    # then gather to rank 0 here?
 
     plotfunc_u = Function(name='plotfunc_u', grid=grid, space_order=so,
                           staggered=NODE)
@@ -396,13 +406,12 @@ def make_solver(nx, ny, re, conservative=True):
         op_stream = Operator([stream_solver])
 
 
-    x_coord = np.linspace(0, 1, nx)
-    y_coord = np.linspace(0, 1, ny)
+    x_coord = np.linspace(0, x_extent, nx)
+    y_coord = np.linspace(0, y_extent, ny)
 
-    def run_cavity_flow(t_end=400.0, tol=1e-3, check_every=200, fixed=False):
+    def run_cavity_flow(t_end):
 
-        # If fixed is True, run for exactly t_end time in a single op.apply(), otherwise chunk the run
-        # and check convergence every check_every steps.
+        # Run for the fixed time t_end. The steady state residual is computed at the end
         u.data[:] = 0.
         v.data[:] = 0.
         phi.data[:] = 0.
@@ -418,44 +427,9 @@ def make_solver(nx, ny, re, conservative=True):
 
         n_slots = time_order + 1
 
-        if fixed:
-            op.apply(time_m=0, time_M=max_steps - 1, dt=dt_val)
-
-            # op.apply(time_m=max_steps, time_M=max_steps, dt=dt_val)
-            print(f'completed t_end={t_end} ({max_steps} steps)')
-            tb = max_steps % n_slots
-        else:
-            norm0 = None
-            norm = float('inf')
-            step = 0
-
-            while step < max_steps:
-                chunk = min(check_every, max_steps - step)
-
-                op.apply(time_m=step, time_M=step + chunk - 1, dt=dt_val)
-                step += chunk
-
-                du = u.data[0] - u.data[1]
-                dv = v.data[0] - v.data[1]
-
-                # If I use the chunking method then need to fix this in parallel...
-                norm = float(np.sqrt(np.sum(du**2) + np.sum(dv**2)))
-
-                if norm0 is None:
-                    norm0 = norm if norm > 0 else 1.0
-
-                print(f't={step*dt_val} step={step} norm={norm} rel={norm/norm0}')
-
-                if norm / norm0 < tol:
-                    print(f'converged at t={step*dt_val} '
-                          f'(step {step}/{max_steps}), rel={norm/norm0}')
-                    break
-            else:
-                print(f'reached t_end={t_end}, rel={norm/norm0}')
-
-            # Refresh halos on the final buffer before post-processing
-            op.apply(time_m=step, time_M=step, dt=dt_val)
-            tb = step % n_slots
+        op.apply(time_m=0, time_M=max_steps - 1, dt=dt_val)
+        print(f'completed t_end={t_end} ({max_steps} steps)')
+        tb = max_steps % n_slots
 
         op_interp_u(time_M=tb)
         op_interp_v(time_M=tb)

@@ -13,22 +13,30 @@ os.environ['CC'] = 'mpicc'
 PetscInitialize()
 
 
+# Each helper replaces the points that a stencil reaches beyond a boundary with their
+# mirror image across it. A copy gives a zero normal derivative and a negated copy a
+# zero value
+
+
 def ghost_bottom(eq, t, subdomain):
 
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
     rhs = rhs._eval_at(t).evaluate
-    
+
     funcs = retrieve_functions(lhs - rhs)
-    yind_target = t.indices[-1]
+    y = t.dimensions[-1]
+    # The wall is half a grid spacing below the first u and phi points
+    boundary = y
     mapper = {}
     for f in funcs:
         yind = f.indices[-1]
-        if (yind - yind_target).as_coeff_Mul()[0] < 0:
+        if (yind - boundary).as_coeff_Mul()[0] < 0:
+            mirror = f.subs({yind: 2*boundary - yind})
             if f.name == 'phi':
-                mapper[f] = f.subs({yind: yind_target})
+                mapper[f] = mirror
             if f.name == 'u':
-                mapper[f] = -f.subs({yind: yind_target})
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
@@ -39,15 +47,18 @@ def ghost_top(eq, t, subdomain):
     rhs = rhs._eval_at(t).evaluate
 
     funcs = retrieve_functions(lhs - rhs)
-    yind_target = t.indices[-1]
+    y = t.dimensions[-1]
+    # The wall is half a grid spacing above the last u and phi points
+    boundary = y + y.spacing
     mapper = {}
     for f in funcs:
         yind = f.indices[-1]
-        if (yind - yind_target).as_coeff_Mul()[0] > 0:
+        if (yind - boundary).as_coeff_Mul()[0] > 0:
+            mirror = f.subs({yind: 2*boundary - yind})
             if f.name == 'phi':
-                mapper[f] = f.subs({yind: yind_target})
+                mapper[f] = mirror
             if f.name == 'u':
-                mapper[f] = -f.subs({yind: yind_target})
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
 
 
@@ -58,22 +69,23 @@ def ghost_left(eq, t, subdomain):
     rhs = rhs._eval_at(t).evaluate
 
     funcs = retrieve_functions(lhs - rhs)
-    xind_target = t.indices[-2]
+    x = t.dimensions[-2]
+    # The wall is half a grid spacing left of the first v and phi points
+    boundary = x
     mapper = {}
     for f in funcs:
         xind = f.indices[-2]
-        if (xind - xind_target).as_coeff_Mul()[0] < 0:
+        if (xind - boundary).as_coeff_Mul()[0] < 0:
+            mirror = f.subs({xind: 2*boundary - xind})
             if f.name == 'phi':
-                mapper[f] = f.subs({xind: xind_target})
+                mapper[f] = mirror
             if f.name == 'v':
-                mapper[f] = -f.subs({xind: xind_target})
+                mapper[f] = -mirror
     return Eq(lhs.subs(mapper), rhs.subs(mapper), subdomain=subdomain)
+
 
 def ghost_right(eq, t, subdomain):
 
-    # The outflow. Only the points beyond it are replaced, by their mirror image across
-    # it. u keeps its sign (zero normal derivative), and v and phi change sign (v = 0
-    # and phi = 0)
     lhs, rhs = eq.args
     lhs = lhs._eval_at(t).evaluate
     rhs = rhs._eval_at(t).evaluate
@@ -82,12 +94,12 @@ def ghost_right(eq, t, subdomain):
     x = t.dimensions[-2]
     # The last u points are on the outflow, and the last v and phi points are half a
     # grid spacing before it
-    outflow = x if t.name == 'u' else x + x.spacing
+    boundary = x if t.name == 'u' else x + x.spacing
     mapper = {}
     for f in funcs:
         xind = f.indices[-2]
-        if (xind - outflow).as_coeff_Mul()[0] > 0:
-            mirror = f.subs({xind: 2*outflow - xind})
+        if (xind - boundary).as_coeff_Mul()[0] > 0:
+            mirror = f.subs({xind: 2*boundary - xind})
             if f.name == 'u':
                 mapper[f] = mirror
             if f.name in ('v', 'phi'):
