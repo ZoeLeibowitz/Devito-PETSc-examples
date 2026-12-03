@@ -53,17 +53,11 @@ class UTopRow(SubDomain):
         x, y = dimensions
         return {x: ('middle', 1, 1), y: ('middle', ny-2, 1)}
 
-class UStepFace(SubDomain):
-    name = 'u_step_face'
+class ULeftWall(SubDomain):
+    name = 'u_left_wall'
     def define(self, dimensions):
         x, y = dimensions
-        return {x: ('left', 1), y: ('left', j_step)}
-
-class UInflow(SubDomain):
-    name = 'u_inflow'
-    def define(self, dimensions):
-        x, y = dimensions
-        return {x: ('left', 1), y: ('middle', j_step, 1)}
+        return {x: ('left', 1), y: ('left', ny-1)}
 
 class UInterior(SubDomain):
     name = 'u_interior'
@@ -78,8 +72,8 @@ x, y = grid.dimensions
 
 # The SubDomains in the order they are drawn, and the row of u above the top wall,
 # which petscsolve removes
-classes = (UInterior, UBottomRow, UTopRow, UStepFace, UInflow, UOutflow,
-           UOutflowBottom, UOutflowTop)
+classes = (UInterior, UBottomRow, UTopRow, ULeftWall, UOutflow, UOutflowBottom,
+           UOutflowTop)
 outside = np.zeros((N, N), dtype=bool)
 outside[:, N - 1] = True
 
@@ -164,12 +158,12 @@ def panel(ax, sd_name):
     finish(ax, f"'{sd_name}'", f"shape = {shapes[sd_name]}")
 
 
-# The eight SubDomains and the removed points
-fig = plt.figure(figsize=(9.5, 10.6))
-gs = fig.add_gridspec(3, 3, hspace=0.34, wspace=0.08)
+# The seven SubDomains and the removed points
+fig = plt.figure(figsize=(12.6, 7.1))
+gs = fig.add_gridspec(2, 4, hspace=0.34, wspace=0.08)
 for k, c in enumerate(classes):
-    panel(fig.add_subplot(gs[k // 3, k % 3]), c.name)
-removed(fig.add_subplot(gs[2, 2]))
+    panel(fig.add_subplot(gs[k // 4, k % 4]), c.name)
+removed(fig.add_subplot(gs[1, 3]))
 
 out = Path(__file__).parent / "step_u_subdomains.png"
 fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.3, facecolor="white")

@@ -208,17 +208,11 @@ def make_solver(nx, ny, re):
             x, y = dimensions
             return {x: ('middle', 1, 1), y: ('middle', ny-2, 1)}
 
-    class UStepFace(SubDomain):
-        name = 'u_step_face'
+    class ULeftWall(SubDomain):
+        name = 'u_left_wall'
         def define(self, dimensions):
             x, y = dimensions
-            return {x: ('left', 1), y: ('left', j_step)}
-
-    class UInflow(SubDomain):
-        name = 'u_inflow'
-        def define(self, dimensions):
-            x, y = dimensions
-            return {x: ('left', 1), y: ('middle', j_step, 1)}
+            return {x: ('left', 1), y: ('left', ny-1)}
 
     class UInterior(SubDomain):
         name = 'u_interior'
@@ -271,8 +265,7 @@ def make_solver(nx, ny, re):
 
     # SubDomains of u
     u_interior = UInterior(grid=grid)
-    u_step_face = UStepFace(grid=grid)
-    u_inflow = UInflow(grid=grid)
+    u_left_wall = ULeftWall(grid=grid)
     u_outflow = UOutflow(grid=grid)
     u_outflow_bottom = UOutflowBottom(grid=grid)
     u_outflow_top = UOutflowTop(grid=grid)
@@ -302,7 +295,10 @@ def make_solver(nx, ny, re):
     # maximum of 1.5
     y_in = (np.arange(j_step, ny-1) + 0.5)*dy
     u_in = 6.*(y_in - h)*(2.*h - y_in)/h**2
+    # The values of u on the left wall, no slip on the face of the step and the inflow
+    # above it
     profile = Function(name='profile', grid=grid, space_order=so, staggered=y)
+    profile.data[0, :j_step] = 0.
     profile.data[0, j_step:ny-1] = u_in
 
     # Convection in the conservative form. The zeroth order Derivatives average each
@@ -337,8 +333,7 @@ def make_solver(nx, ny, re):
     eq_phi = Eq(phi.laplace, (1./dt)*div, subdomain=phi_interior)
 
     # u BCs (tent)
-    bc_u_tent = [EssentialBC(u.forward, profile, subdomain=u_inflow)]
-    bc_u_tent += [EssentialBC(u.forward, 0, subdomain=u_step_face)]
+    bc_u_tent = [EssentialBC(u.forward, profile, subdomain=u_left_wall)]
     bc_u_tent += [ghost_bottom(eq_u_tent, u, subdomain=u_bottom_row)]
     bc_u_tent += [ghost_top(eq_u_tent, u, subdomain=u_top_row)]
 
