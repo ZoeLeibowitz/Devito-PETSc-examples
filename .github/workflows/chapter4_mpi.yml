@@ -16,12 +16,14 @@ env:
   DOCKER_IMAGE: zoeleibowitz/devito-petsc:geometric_multigrid
   # DOCKER_IMAGE: devitocodes/devito-petsc:latest
   DEVITO_MPI: "1"
-  MPI_N: 2
+  MPI_N: 4
 
 jobs:
   run-chapter4:
-    name: Run Chapter 4 (MPI n=2)
+    name: Run Chapter 4 (MPI n=4)
     runs-on: ubuntu-latest
+    # A rank that hits a PETSc error can leave the others waiting
+    timeout-minutes: 30
 
     steps:
     # Checkout repo
@@ -39,46 +41,13 @@ jobs:
     - name: Pull prebuilt Docker image
       run: docker pull $DOCKER_IMAGE
 
-    ####################################################################
-    - name: Run cavity flow re=100, n=2 - parallel
+    ######################### lid_driven_cavity #########################
+    - name: Run lid_driven_cavity - parallel
       run: |
         docker run --rm -t \
-          -e DEVITO_MPI \
+          -e DEVITO_MPI -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
           -v ${{ github.workspace }}:/workspace \
-          -w /workspace/Staggered/cavityflow/mpi_safe/RE100 \
+          -w /workspace/Chapter4/lid_driven_cavity \
           -u $(id -u):$(id -g) \
           $DOCKER_IMAGE \
-          mpiexec --oversubscribe -n $MPI_N python3 re100.py
-
-    ################################## 312 ##################################
-
-    # Configure Git for commits
-    - name: Configure git
-      run: |
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-    - name: Commit plots and create PR
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        BRANCH_NAME="update-ch4-$(date +%s)"
-        git checkout -b $BRANCH_NAME
-
-        git add Staggered/cavityflow/mpi_safe/RE100/*.png
-        git add Staggered/cavityflow/mpi_safe/RE100/vortex_center_re100_2.txt
-
-
-        if git diff --cached --quiet; then
-          echo "No changes to commit, skipping PR."
-          exit 0
-        fi
-
-        git commit -m "Update Chapter4 from workflow"
-        git push --set-upstream https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} $BRANCH_NAME
-        gh auth setup-git
-        gh pr create \
-          --title "Update Chapter4" \
-          --body "Generated automatically by workflow." \
-          --base main \
-          --head $BRANCH_NAME
+          mpiexec --oversubscribe -n $MPI_N python3 check_mpi.py
