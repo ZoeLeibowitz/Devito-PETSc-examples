@@ -1,0 +1,93 @@
+nohup: ignoring input
+Operator `kernel_init` ran in 0.02 s
+Operator `normals` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+Operator `eval_coeffs` ran in 0.01 s
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+Operator `Kernel` ran in 161.47 s
+Generating stencils for Derivative(u(t, x, y + h_y/2), (x, 0))
+Generating stencils for Derivative(v(t, x + h_x/2, y), (y, 0))
+Generating stencils for Derivative(u(t, x, y + h_y/2), (y, 0))
+Generating stencils for Derivative(v(t, x + h_x/2, y), (x, 0))
+Generating stencils for Derivative(u(t - dt, x, y + h_y/2), (x, 0))
+Generating stencils for Derivative(v(t - dt, x + h_x/2, y), (y, 0))
+Generating stencils for Derivative(u(t - dt, x, y + h_y/2), (y, 0))
+Generating stencils for Derivative(v(t - dt, x + h_x/2, y), (x, 0))
+Generating stencils for Derivative(u(t, x, y + h_y/2), (x, 2))
+Generating stencils for Derivative(u(t + dt, x, y + h_y/2), (x, 2))
+Generating stencils for Derivative(v(t, x + h_x/2, y), (x, 2))
+Generating stencils for Derivative(v(t + dt, x + h_x/2, y), (x, 2))
+Generating stencils for Derivative(u(t, x, y + h_y/2), (y, 2))
+Generating stencils for Derivative(u(t + dt, x, y + h_y/2), (y, 2))
+Generating stencils for Derivative(v(t, x + h_x/2, y), (y, 2))
+Generating stencils for Derivative(v(t + dt, x + h_x/2, y), (y, 2))
+Generating stencils for Derivative(u(t + dt, x, y + h_y/2), x)
+Generating stencils for Derivative(v(t + dt, x + h_x/2, y), y)
+Generating stencils for Derivative(phi(x + h_x/2, y + h_y/2), x)
+Generating stencils for Derivative(phi(x + h_x/2, y + h_y/2), y)
+Generating stencils for Derivative(phi(x + h_x/2, y + h_y/2), (x, 2))
+Generating stencils for Derivative(phi(x + h_x/2, y + h_y/2), (y, 2))
+t=3.333 step=200 residual=2.025e-01 Courant=0.867
+Operator `Kernel` ran in 168.17 s
+t=6.667 step=400 residual=3.154e-02 Courant=0.867
+Operator `Kernel` ran in 171.50 s
+t=10.000 step=600 residual=1.252e-02 Courant=0.867
+Operator `Kernel` ran in 168.44 s
+t=13.333 step=800 residual=5.686e-03 Courant=0.867
+Operator `Kernel` ran in 165.62 s
+t=16.667 step=1000 residual=1.916e-03 Courant=0.867
+Operator `Kernel` ran in 163.72 s
+t=20.000 step=1200 residual=1.052e-03 Courant=0.867
+Operator `Kernel` ran in 164.19 s
+t=23.333 step=1400 residual=5.049e-04 Courant=0.867
+Operator `Kernel` ran in 160.79 s
+t=26.667 step=1600 residual=1.935e-04 Courant=0.867
+Operator `Kernel` ran in 163.48 s
+t=30.000 step=1800 residual=7.229e-05 Courant=0.867
+Operator `Kernel` ran in 170.88 s
+t=33.333 step=2000 residual=2.646e-05 Courant=0.867
+Operator `Kernel` ran in 176.05 s
+t=36.667 step=2200 residual=9.550e-06 Courant=0.867
+Operator `Kernel` ran in 164.54 s
+t=40.000 step=2400 residual=3.424e-06 Courant=0.867
+Operator `Kernel` ran in 158.45 s
+t=43.333 step=2600 residual=1.222e-06 Courant=0.867
+Operator `Kernel` ran in 158.17 s
+t=46.667 step=2800 residual=4.347e-07 Courant=0.867
+Operator `Kernel` ran in 0.01 s
+{'re': 20, 'nx': 441, 'ny': 83, 'tol': 1e-06, 'dt': 0.016666666666666666, 'steps': 2800, 't': 46.666666666666664, 'residual': 4.3468292965087585e-07, 'courant_max': 0.867173684453935}
+Operator `kernel_finalize` ran in 0.01 s
