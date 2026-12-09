@@ -140,6 +140,8 @@ def cylinder_substitutions(grid, u, v, phi, derivs, centre, radius, cutoff):
 
     # Conditions on the cylinder. No slip, zero normal derivative of phi, and the
     # normal component of the velocity Laplacian is zero
+    # dphi/dn = 0 is n dot grad(phi)=0 => n[0] phi.dx + n[1] phi.dy = 0
+    # The higher order condition is for stability with schism.
     bcs = [Eq(u, 0),
            Eq(v, 0),
            Eq(-bg.n[0]*phi.dx - bg.n[1]*phi.dy, 0),

@@ -64,13 +64,22 @@ if __name__ == '__main__':
     for name in names:
         name = name[:-4] if name.endswith('.npz') else name
         f = np.load(f'{name}.npz')
+
+        # The solver is nondimensional. It measures lengths in units of D, velocities in
+        # units of the mean inflow velocity U, and the pressure in units of rho U^2.
+        # Since Re = U D / nu, U = Re nu / D, which is 0.2 m/s for Re = 20. U is a
+        # positive constant, so the solver values convert to SI units as
+        #   x_SI = D x and y_SI = D y, in m
+        #   u_SI = U u and v_SI = U v, in m/s
+        #   |V|_SI = sqrt(u_SI^2 + v_SI^2) = U sqrt(u^2 + v^2) = U |V|, in m/s
+        #   p_SI = rho U^2 p = U^2 p, in Pa, with rho = 1 kg/m^3
+        # u_mean below is U
         with open(f'{name}.json') as fj:
             u_mean = json.load(fj)['re']*NU/D
         x, y, u, v, p = f['x'], f['y'], f['u'], f['v'], f['p']
 
         # The velocity at the cell centres, from the two u and the two v points around
-        # each. The solver scales lengths by D, velocities by the mean inflow velocity
-        # and the pressure by the density times its square. p is zero at the outflow
+        # each. p is zero at the outflow
         speed = np.hypot((u[:-1] + u[1:])/2, (v[:, :-1] + v[:, 1:])/2)
         grid = f'{len(x)}x{len(y)}'
         plot(D*x, D*y, u_mean*speed, r'$|\mathbf{V}|$ (m/s)', SPEED_RANGE,
