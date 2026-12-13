@@ -70,6 +70,8 @@ n_values = [2**k + 1 for k in range(4, 11)]
 
 solvers = ('none', 'mg')
 ksp_iters = {s: [] for s in solvers}
+# Condition number of the preconditioned operator, estimated by CG
+kappa = {s: [] for s in solvers}
 
 for n in n_values:
     grid = Grid(
@@ -118,15 +120,19 @@ for n in n_values:
             petsc = petscsolve(
                 exprs, target=u,
                 solver_parameters={'ksp_rtol': RTOL, 'ksp_type': 'cg',
-                                   'pc_type': 'none'},
-                options_prefix=prefix
+                                   'pc_type': 'none',
+                                   'ksp_view_singularvalues': None},
+                options_prefix=prefix,
+                get_info=['KSPComputeExtremeSingularValues']
             )
         else:
             petsc = petscsolve(
                 exprs, target=u, hierarchy=hierarchy,
                 solver_parameters={'ksp_rtol': RTOL, 'ksp_type': 'cg',
-                                   'pc_type': 'mg'},
-                options_prefix=prefix
+                                   'pc_type': 'mg',
+                                   'ksp_view_singularvalues': None},
+                options_prefix=prefix,
+                get_info=['KSPComputeExtremeSingularValues']
             )
 
         with switchconfig(log_level='DEBUG'):
@@ -136,24 +142,41 @@ for n in n_values:
         iters = summary.petsc[('section0', prefix)].KSPGetIterationNumber
         ksp_iters[solver].append(iters)
 
+        sv = summary.petsc[('section0', prefix)].KSPComputeExtremeSingularValues
+        kappa[solver].append(sv['emax']/sv['emin'])
 
-print(f"{'n':>5} {'CG its':>7} {'CG+MG its':>10}")
-for n, its_cg, its_mg in zip(n_values, ksp_iters['none'], ksp_iters['mg']):
-    print(f"{n:>5} {its_cg:>7} {its_mg:>10}")
+
+print(f"{'n':>5} {'CG its':>7} {'CG+MG its':>10} {'kappa CG':>10} {'kappa CG+MG':>12}")
+for i, n in enumerate(n_values):
+    print(f"{n:>5} {ksp_iters['none'][i]:>7} {ksp_iters['mg'][i]:>10} "
+          f"{kappa['none'][i]:>10.3e} {kappa['mg'][i]:>12.4f}")
 
 # Multigrid converges in few iterations, which do not grow as the grid is refined
 assert all(i <= 10 for i in ksp_iters['mg'])
 assert all(b <= a for a, b in zip(ksp_iters['mg'], ksp_iters['mg'][1:]))
+# The condition number with multigrid stays bounded as the grid is refined
+assert all(k < 1.5 for k in kappa['mg'])
 
 # Plot the iterations against n, without a preconditioner and with multigrid
 plt.figure(figsize=(6, 5))
 plt.loglog(n_values, ksp_iters['none'], 'o-', label='CG')
-plt.loglog(n_values, ksp_iters['mg'], 'o-', label='CG with multigrid')
+plt.loglog(n_values, ksp_iters['mg'], 'o-', label='CG + multigrid')
 plt.xlabel(r'Grid points per dimension $n$')
 plt.ylabel('CG iterations')
 plt.legend()
 plt.tight_layout()
 plt.savefig("poisson_2d_mg_iterations.png", dpi=200)
+
+# Plot the condition number against h, as in Figure 7.1 of Bueler (2021)
+h = np.array([Lx/(n - 1) for n in n_values])
+plt.figure(figsize=(6, 5))
+plt.loglog(h, kappa['none'], 'ko', mfc='none', label='CG')
+plt.loglog(h, kappa['mg'], '*', label='CG + multigrid')
+plt.xlabel(r'$h$')
+plt.ylabel(r'$\kappa(M^{-1}A)$')
+plt.legend()
+plt.tight_layout()
+plt.savefig("poisson_2d_mg_kappa.png", dpi=200)
 plt.show()
 
 
