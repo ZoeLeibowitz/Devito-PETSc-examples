@@ -1,0 +1,47 @@
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.01 s
+Operator `kernel_init` ran in 0.01 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.82 s
+  * lowering.IET: 0.80 s (97.9 %)
+     * lower_petsc: 0.42 s (51.4 %)
+     * specializing.IET: 0.31 s (38.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.86 s
+  * lowering.IET: 0.83 s (97.6 %)
+     * lower_petsc: 0.44 s (51.7 %)
+     * specializing.IET: 0.32 s (37.6 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.86 s
+  * lowering.IET: 0.84 s (97.8 %)
+     * lower_petsc: 0.44 s (51.2 %)
+     * specializing.IET: 0.33 s (38.4 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/dcd5acfd83ee84a4a5e8d41e1fee87f2bfa2b934.c` in 0.17 s from jit-cache
+Allocating host memory for u(90, 261, 261) [47 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3248dcae118fe5346e68f9c036b628e62b3de70a.c` in 0.16 s from jit-cache
+Allocating host memory for u(89, 261, 261) [46 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/5a6ef305665c32b3b186d5737067e04bf20fc7e5.c` in 0.16 s from jit-cache
+Allocating host memory for u(90, 261, 261) [47 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.08 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 41.30 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 41.07 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 41.07 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank2] ran in 41.07 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.383534991601266e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.06 s

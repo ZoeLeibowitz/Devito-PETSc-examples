@@ -1,0 +1,50 @@
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.01 s
+Operator `kernel_init` ran in 0.01 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.84 s
+  * lowering.IET: 0.81 s (97.0 %)
+     * lower_petsc: 0.42 s (50.3 %)
+     * specializing.IET: 0.33 s (39.6 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.87 s
+  * lowering.IET: 0.84 s (97.5 %)
+     * lower_petsc: 0.44 s (51.1 %)
+     * specializing.IET: 0.33 s (38.3 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.87 s
+  * lowering.IET: 0.84 s (97.4 %)
+     * lower_petsc: 0.44 s (51.1 %)
+     * specializing.IET: 0.33 s (38.3 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/139d53f5616f63d5be9c9fd64af96ec246063fa0.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/139d53f5616f63d5be9c9fd64af96ec246063fa0.so
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/dcd5acfd83ee84a4a5e8d41e1fee87f2bfa2b934.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/dcd5acfd83ee84a4a5e8d41e1fee87f2bfa2b934.so
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/3248dcae118fe5346e68f9c036b628e62b3de70a.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/3248dcae118fe5346e68f9c036b628e62b3de70a.so
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/139d53f5616f63d5be9c9fd64af96ec246063fa0.c` in 0.50 s with `CustomCompiler`
+Allocating host memory for u(90, 261, 261) [47 MB]
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/dcd5acfd83ee84a4a5e8d41e1fee87f2bfa2b934.c` in 0.53 s with `CustomCompiler`
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/3248dcae118fe5346e68f9c036b628e62b3de70a.c` in 0.53 s with `CustomCompiler`
+Allocating host memory for u(89, 261, 261) [46 MB]
+Allocating host memory for u(90, 261, 261) [47 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.10 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 41.36 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 41.12 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 41.12 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank2] ran in 41.12 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.383534991601266e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.06 s

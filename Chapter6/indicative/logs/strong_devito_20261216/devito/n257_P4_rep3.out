@@ -1,0 +1,60 @@
+Operator `kernel_init` ran in 0.07 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.06 s
+Operator `kernel_init` ran in 0.06 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.83 s
+  * lowering.IET: 0.80 s (97.4 %)
+     * lower_petsc: 0.42 s (51.2 %)
+     * specializing.IET: 0.31 s (37.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.86 s
+  * lowering.IET: 0.84 s (98.0 %)
+     * lower_petsc: 0.44 s (51.4 %)
+     * specializing.IET: 0.33 s (38.5 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.86 s
+  * lowering.IET: 0.84 s (98.0 %)
+     * lower_petsc: 0.44 s (51.3 %)
+     * specializing.IET: 0.32 s (37.4 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.88 s
+  * lowering.IET: 0.86 s (97.9 %)
+     * lower_petsc: 0.45 s (51.2 %)
+     * specializing.IET: 0.33 s (37.6 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/f71bb4139fa72b3967e740bee386e47e48261494.c` in 0.15 s from jit-cache
+Allocating host memory for u(133, 133, 261) [35 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/ac706a60ecbd356afbfab109d6979877704221b6.c` in 0.15 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/f4ca70ba6884bd6c61f90b1f8b01e46f924fafab.c` in 0.15 s from jit-cache
+Allocating host memory for u(133, 132, 261) [35 MB]
+Allocating host memory for u(132, 132, 261) [35 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/1d9e47d01ff160d8d75878cab907a691fa340ebe.c` in 0.16 s from jit-cache
+Allocating host memory for u(132, 133, 261) [35 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.10 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 36.32 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 36.13 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 36.13 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank2] ran in 36.13 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank3] ran in 36.13 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.383535031569295e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.06 s

@@ -1,0 +1,36 @@
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.01 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.83 s
+  * lowering.IET: 0.80 s (97.0 %)
+     * lower_petsc: 0.42 s (50.9 %)
+     * specializing.IET: 0.32 s (38.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.86 s
+  * lowering.IET: 0.83 s (97.2 %)
+     * lower_petsc: 0.44 s (51.6 %)
+     * specializing.IET: 0.33 s (38.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/58f2a54e5dacf935fce64e49194fda01239db925.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/58f2a54e5dacf935fce64e49194fda01239db925.so
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/7aa292dd14a1c17bc4d271a1d5b5ccb6d09332b4.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/7aa292dd14a1c17bc4d271a1d5b5ccb6d09332b4.so
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/58f2a54e5dacf935fce64e49194fda01239db925.c` in 0.50 s with `CustomCompiler`
+Allocating host memory for u(133, 261, 261) [69 MB]
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/7aa292dd14a1c17bc4d271a1d5b5ccb6d09332b4.c` in 0.52 s with `CustomCompiler`
+Allocating host memory for u(132, 261, 261) [69 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.11 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 50.16 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 49.83 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 49.83 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.3835349693968055e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s

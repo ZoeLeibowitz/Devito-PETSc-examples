@@ -1,0 +1,15 @@
+Chapter 6 indicative timings (Table tab:mpi-timings)
+Needs only Docker: the scripts run in the thesis CI image and work from this
+folder, so copy Chapter6/indicative/ to the machine and run (defaults suit psychic-frog's
+24 cores; on a smaller machine set e.g. PROCS="1 2 4" NPMAX=4):
+
+   docker pull zoeleibowitz/devito-petsc:geometric_multigrid
+   bash run_streams.sh streams_<date> before
+   nohup bash run_strong.sh strong_devito_<date> > run_strong_<date>.out 2>&1 &
+   bash run_streams.sh streams_<date> after        (once run_strong.sh has finished)
+   python3 indicative_table.py logs/strong_devito_<date>/devito logs/streams_<date>
+
+The thesis table uses logs/strong_devito_20261216 and logs/streams_20261216
+(psychic-frog, AMD Threadripper 7960X, 24 cores, 16 Dec 2026).
+poisson_3d_mpi.py asserts the serial fish.c iterations and errors, so a run
+that exits 0 reproduces the serial results.

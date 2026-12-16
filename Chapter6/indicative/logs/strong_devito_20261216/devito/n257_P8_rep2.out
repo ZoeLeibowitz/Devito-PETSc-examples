@@ -1,0 +1,113 @@
+Operator `kernel_init` ran in 0.06 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.06 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.06 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.88 s
+  * lowering.IET: 0.85 s (97.4 %)
+     * lower_petsc: 0.44 s (50.5 %)
+     * specializing.IET: 0.33 s (37.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.88 s
+  * lowering.IET: 0.86 s (97.8 %)
+     * lower_petsc: 0.45 s (51.2 %)
+     * specializing.IET: 0.34 s (38.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.88 s
+  * lowering.IET: 0.85 s (97.0 %)
+     * lower_petsc: 0.45 s (51.4 %)
+     * specializing.IET: 0.33 s (37.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.90 s
+  * lowering.IET: 0.87 s (97.6 %)
+     * lower_petsc: 0.45 s (50.5 %)
+     * specializing.IET: 0.34 s (38.2 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.90 s
+  * lowering.IET: 0.87 s (97.7 %)
+     * lower_petsc: 0.45 s (50.6 %)
+     * specializing.IET: 0.34 s (38.2 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.91 s
+  * lowering.IET: 0.88 s (97.3 %)
+     * lower_petsc: 0.46 s (50.9 %)
+     * specializing.IET: 0.35 s (38.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.91 s
+  * lowering.IET: 0.88 s (97.8 %)
+     * lower_petsc: 0.46 s (51.1 %)
+     * specializing.IET: 0.35 s (38.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.91 s
+  * lowering.IET: 0.88 s (97.7 %)
+     * lower_petsc: 0.46 s (51.1 %)
+     * specializing.IET: 0.34 s (37.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/b95e54d04dba23829ee0fab8d217413ec6e0b755.c` in 0.16 s from jit-cache
+Allocating host memory for u(133, 133, 133) [18 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/50a9e1f1c6688b2e475b96050e306461eb4d4607.c` in 0.16 s from jit-cache
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/c183c2060f174048b02cde917efc1df9cb8199f8.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/c183c2060f174048b02cde917efc1df9cb8199f8.so
+Allocating host memory for u(133, 133, 132) [18 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/50a9e1f1c6688b2e475b96050e306461eb4d4607.c` in 0.16 s from jit-cache
+Allocating host memory for u(132, 132, 133) [18 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/50a9e1f1c6688b2e475b96050e306461eb4d4607.c` in 0.16 s from jit-cache
+Allocating host memory for u(133, 132, 132) [18 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/50a9e1f1c6688b2e475b96050e306461eb4d4607.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/b95e54d04dba23829ee0fab8d217413ec6e0b755.c` in 0.16 s from jit-cache
+Allocating host memory for u(132, 133, 133) [18 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/b95e54d04dba23829ee0fab8d217413ec6e0b755.c` in 0.16 s from jit-cache
+Allocating host memory for u(132, 133, 132) [18 MB]
+Allocating host memory for u(132, 132, 132) [18 MB]
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/c183c2060f174048b02cde917efc1df9cb8199f8.c` in 0.56 s with `CustomCompiler`
+Allocating host memory for u(133, 132, 133) [18 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.44 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 31.32 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank2] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank3] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank4] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank5] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank6] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank7] ran in 31.20 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.383534987160374e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s
+Operator `kernel_finalize` ran in 0.05 s

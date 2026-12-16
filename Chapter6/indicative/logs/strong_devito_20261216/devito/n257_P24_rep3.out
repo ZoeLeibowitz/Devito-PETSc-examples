@@ -1,0 +1,322 @@
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.04 s
+Operator `kernel_init` ran in 0.04 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Operator `kernel_init` ran in 0.03 s
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo0(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Allocating host memory for border_halo1(26, 6) [624 B]
+Operator `Kernel` generated in 0.94 s
+  * lowering.IET: 0.91 s (97.0 %)
+     * lower_petsc: 0.47 s (50.1 %)
+     * specializing.IET: 0.37 s (39.5 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.95 s
+  * lowering.IET: 0.92 s (97.8 %)
+     * lower_petsc: 0.47 s (50.0 %)
+     * specializing.IET: 0.37 s (39.4 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.95 s
+  * lowering.IET: 0.92 s (97.5 %)
+     * lower_petsc: 0.47 s (49.8 %)
+     * specializing.IET: 0.37 s (39.2 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.9 %)
+     * lower_petsc: 0.47 s (49.5 %)
+     * specializing.IET: 0.38 s (40.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.9 %)
+     * lower_petsc: 0.47 s (49.5 %)
+     * specializing.IET: 0.38 s (40.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.9 %)
+     * lower_petsc: 0.47 s (49.5 %)
+     * specializing.IET: 0.38 s (40.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.6 %)
+     * lower_petsc: 0.47 s (49.4 %)
+     * specializing.IET: 0.38 s (39.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.7 %)
+     * lower_petsc: 0.47 s (49.4 %)
+     * specializing.IET: 0.38 s (40.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.4 %)
+     * lower_petsc: 0.47 s (49.3 %)
+     * specializing.IET: 0.38 s (39.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.5 %)
+     * lower_petsc: 0.47 s (49.3 %)
+     * specializing.IET: 0.38 s (39.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.6 %)
+     * lower_petsc: 0.47 s (49.3 %)
+     * specializing.IET: 0.38 s (39.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.6 %)
+     * lower_petsc: 0.47 s (49.3 %)
+     * specializing.IET: 0.38 s (39.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.5 %)
+     * lower_petsc: 0.47 s (49.3 %)
+     * specializing.IET: 0.38 s (39.9 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.3 %)
+     * lower_petsc: 0.47 s (49.2 %)
+     * specializing.IET: 0.38 s (39.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.4 %)
+     * lower_petsc: 0.47 s (49.3 %)
+Operator `Kernel` generated in 0.96 s
+     * specializing.IET: 0.38 s (39.8 %)
+  * lowering.IET: 0.93 s (97.3 %)
+     * lower_petsc: 0.47 s (49.2 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+     * specializing.IET: 0.38 s (39.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.2 %)
+     * lower_petsc: 0.47 s (49.2 %)
+     * specializing.IET: 0.39 s (40.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.1 %)
+     * lower_petsc: 0.47 s (49.1 %)
+     * specializing.IET: 0.38 s (39.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.3 %)
+     * lower_petsc: 0.47 s (49.2 %)
+     * specializing.IET: 0.38 s (39.8 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (97.0 %)
+     * lower_petsc: 0.48 s (50.1 %)
+     * specializing.IET: 0.38 s (39.7 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.96 s
+  * lowering.IET: 0.93 s (96.9 %)
+     * lower_petsc: 0.47 s (49.0 %)
+     * specializing.IET: 0.38 s (39.6 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.97 s
+  * lowering.IET: 0.94 s (97.8 %)
+     * lower_petsc: 0.48 s (49.9 %)
+     * specializing.IET: 0.39 s (40.6 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.97 s
+  * lowering.IET: 0.94 s (97.5 %)
+     * lower_petsc: 0.48 s (49.8 %)
+     * specializing.IET: 0.38 s (39.5 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` generated in 0.97 s
+  * lowering.IET: 0.94 s (97.5 %)
+     * lower_petsc: 0.48 s (49.8 %)
+     * specializing.IET: 0.39 s (40.5 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 90, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 89, 133) [6 MB]
+Allocating host memory for u(69, 90, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 90, 133) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.16 s from jit-cache
+Allocating host memory for u(69, 90, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 90, 133) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(69, 90, 133) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.17 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.17 s from jit-cache
+Allocating host memory for u(68, 89, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 90, 132) [6 MB]
+Allocating host memory for u(68, 90, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(69, 89, 132) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.16 s from jit-cache
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/ccca818310292de0e3e13a8e8da0f6dcdfe0d40e.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/ccca818310292de0e3e13a8e8da0f6dcdfe0d40e.so
+Allocating host memory for u(69, 90, 133) [6 MB]
+Allocating host memory for u(68, 89, 133) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.16 s from jit-cache
+Allocating host memory for u(68, 90, 132) [6 MB]
+Allocating host memory for u(68, 89, 132) [6 MB]
+Allocating host memory for u(68, 90, 133) [6 MB]
+Allocating host memory for u(68, 90, 133) [6 MB]
+Allocating host memory for u(68, 90, 132) [6 MB]
+Allocating host memory for u(68, 89, 133) [6 MB]
+mpicc -march=native -O3 -g -fPIC -Wall -std=c99 -Wno-unused-result -Wno-unused-variable -Wno-unused-but-set-variable -ffast-math -shared -fopenmp -Wl,-rpath,/opt/petsc/petsc/lib -Wl,-rpath,/opt/petsc/petsc/devito_build/lib -I/opt/petsc/petsc/include -I/opt/petsc/petsc/devito_build/include /work/tmp/devito-jitcache-uid1006/3939215f69515fbd6faab807529fd8a6e045ec9e.c -L/opt/petsc/petsc/lib -L/opt/petsc/petsc/devito_build/lib -lm -lpetsc -o /work/tmp/devito-jitcache-uid1006/3939215f69515fbd6faab807529fd8a6e045ec9e.so
+Allocating host memory for u(68, 90, 133) [6 MB]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/2a03d04b5e8ba0c19f9064d87ff5e7d1a6f2acac.c` in 0.17 s from jit-cache
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/3afd3d025a30dab340a11d3a9fc575be63059113.c` in 0.17 s from jit-cache
+Allocating host memory for u(68, 90, 133) [6 MB]
+Allocating host memory for u(68, 89, 132) [6 MB]
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/ccca818310292de0e3e13a8e8da0f6dcdfe0d40e.c` in 0.59 s with `CustomCompiler`
+Allocating host memory for u(69, 89, 133) [6 MB]
+Operator `Kernel` jit-compiled `/work/tmp/devito-jitcache-uid1006/3939215f69515fbd6faab807529fd8a6e045ec9e.c` in 0.60 s with `CustomCompiler`
+Allocating host memory for u(68, 90, 132) [6 MB]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.46 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 40.56 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank1] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank2] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank3] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank4] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank5] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank6] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank7] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank8] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank9] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank10] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank11] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank12] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank13] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank14] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank15] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank16] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank17] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank18] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank19] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank20] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank21] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank22] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+  * section0[rank23] ran in 40.49 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.3835350004830502e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s
+Operator `kernel_finalize` ran in 0.06 s

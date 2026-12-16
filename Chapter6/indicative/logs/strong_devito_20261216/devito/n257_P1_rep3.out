@@ -1,0 +1,19 @@
+Operator `kernel_init` ran in 0.01 s
+Operator `Kernel` generated in 0.72 s
+  * lowering.IET: 0.69 s (96.9 %)
+     * lower_petsc: 0.36 s (50.6 %)
+     * specializing.IET: 0.27 s (38.0 %)
+Flops reduction after symbolic optimization: [1 --> 1]
+Operator `Kernel` fetched `/work/tmp/devito-jitcache-uid1006/1e9b616e646293d1a054920ba8ef24c44704f329.c` in 0.12 s from jit-cache
+Allocating host memory for u(261, 261, 261) [136 MB]
+Allocating host memory for border(26, 6) [624 B]
+Operator `Kernel` arguments preprocess: 0.05 s
+Operator `Kernel` arguments postprocess: 0.01 s
+Operator `Kernel` ran in 86.94 s
+Global performance: [OI=0.04, 0.01 GFlops/s]
+Local performance:
+  * section0[rank0] ran in 86.38 s [OI=0.04, 0.01 GFlops/s]
+Performance[mode=advanced] arguments: {'pthreads': 0}
+[2.383535031569295e-07]
+[1234]
+Operator `kernel_finalize` ran in 0.05 s
