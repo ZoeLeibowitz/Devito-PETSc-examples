@@ -200,6 +200,41 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 heat_3d_bcs.py
 
+    ##################### time_dependent/wave_1d #####################
+    # 2 ranks: with 7 points, each rank needs at least as many points as the
+    # stencil width (2), so at most 3 ranks fit
+    - name: Run time_dependent/wave_1d - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/time_dependent/wave_1d \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n 2 python3 wave_1d.py
+
+    ##################### time_dependent/wave_2d #####################
+    - name: Run time_dependent/wave_2d - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/time_dependent/wave_2d \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 wave_2d.py
+
+    ##################### time_dependent/wave_3d #####################
+    - name: Run time_dependent/wave_3d - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/time_dependent/wave_3d \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 wave_3d.py
+
     ################################## 331 (mixed petscsolve) ##################################
 
     - name: Run coupled/biharmonic - parallel

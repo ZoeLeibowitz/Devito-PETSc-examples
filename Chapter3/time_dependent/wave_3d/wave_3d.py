@@ -2,7 +2,7 @@ import os
 import numpy as np
 
 from devito import (Grid, Function, TimeFunction, Eq, Operator, switchconfig,
-                    configuration, SubDomain)
+                    configuration, SubDomain, mmax, mmin)
 
 from devito.petsc import petscsolve, EssentialBC
 from devito.petsc.initialize import PetscInitialize
@@ -20,6 +20,9 @@ os.environ['CC'] = 'mpicc'
 # ref - https://hplgit.github.io/num-methods-for-PDEs/doc/pub/wave/pdf/wave-4print-A4-2up.pdf?
 # ref - file:///Users/zoeleibowitz/Downloads/wave-4print-A4-2up.pdf
 
+
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 wave_3d.py
 
 PetscInitialize()
 
@@ -131,34 +134,41 @@ tmpz = np.linspace(0, Lz, n).astype(np.float64)
 
 X, Y, Z = np.meshgrid(tmpx, tmpy, tmpz, indexing="ij")
 
-u.data[0] = I(X, Y, Z)
+# The first two time levels are built on the whole grid with NumPy and then
+# assigned, which gives each MPI rank its own part
+u0 = I(X, Y, Z)
+u1 = np.zeros_like(u0)
 
 lap = (
-    u.data[0][1:-1, :-2, 1:-1] +  # left
-    u.data[0][1:-1, 2:, 1:-1]  +  # right
-    u.data[0][:-2, 1:-1, 1:-1] +  # down
-    u.data[0][2:, 1:-1, 1:-1]  +  # up
-    u.data[0][1:-1, 1:-1, :-2] +  # back
-    u.data[0][1:-1, 1:-1, 2:]  -  # front
-    6.0 * u.data[0][1:-1, 1:-1, 1:-1]  # center
+    u0[1:-1, :-2, 1:-1] +  # left
+    u0[1:-1, 2:, 1:-1]  +  # right
+    u0[:-2, 1:-1, 1:-1] +  # down
+    u0[2:, 1:-1, 1:-1]  +  # up
+    u0[1:-1, 1:-1, :-2] +  # back
+    u0[1:-1, 1:-1, 2:]  -  # front
+    6.0 * u0[1:-1, 1:-1, 1:-1]  # center
 )
 
 # First step
-u.data[1][1:-1, 1:-1, 1:-1] = (
-    u.data[0][1:-1, 1:-1, 1:-1]
+u1[1:-1, 1:-1, 1:-1] = (
+    u0[1:-1, 1:-1, 1:-1]
     + dt * V(X[1:-1, 1:-1, 1:-1], Y[1:-1, 1:-1, 1:-1], Z[1:-1, 1:-1, 1:-1])
     + 0.5 * (C**2) * lap
     + 0.5 * dt**2 * f(X[1:-1, 1:-1, 1:-1], Y[1:-1, 1:-1, 1:-1], Z[1:-1, 1:-1, 1:-1], 0, c)
 )
 
+u.data[0] = u0
+u.data[1] = u1
 
 t = grid.time_dim
-x, y, z = grid.dimensions
-
-h_x, h_y, h_z = grid.spacing
+# Coordinates of the grid points, held in Functions, so that under MPI each
+# rank has the coordinates of its own part of the grid
+x, y, z = (Function(name=f'{d.name}_coord', grid=grid, space_order=2)
+           for d in grid.dimensions)
+x.data[:], y.data[:], z.data[:] = X, Y, Z
 
 # Implicit scheme: the Laplacian and the source at the new time level
-eqn = Eq(u.dt2, (c**2)*u.forward.laplace + 2.*(1. + 0.5*((t+1)*dt))*((z*h_z)*(Lz-(z*h_z))*(y*h_y)*(Ly-(y*h_y)) + (x*h_x)*(Lx-(x*h_x))*(z*h_z)*(Lz-(z*h_z)) + (x*h_x)*(Lx-(x*h_x))*(y*h_y)*(Ly-(y*h_y)))*(c**2), subdomain=grid.interior)
+eqn = Eq(u.dt2, (c**2)*u.forward.laplace + 2.*(1. + 0.5*((t+1)*dt))*(z*(Lz-z)*y*(Ly-y) + x*(Lx-x)*z*(Lz-z) + x*(Lx-x)*y*(Ly-y))*(c**2), subdomain=grid.interior)
 
 bc.data[:] = np.float64(0.0)
 
@@ -180,11 +190,17 @@ solver = petscsolve(
 with switchconfig(log_level='DEBUG'):
     op = Operator(solver, language='petsc')
     summary = op.apply(dt=dt)
-    print(op.arguments(dt=dt))
 
 # Infinity norm of the error at every time level, largest over all of them
-# (as in Langtangen and Linge 2017, Sec. 2.3.3)
-u_exact = np.array([exact(X, Y, Z, k*dt, Lx, Ly, Lz) for k in range(nt+1)])
-error = np.abs(u.data[:] - u_exact).max()
-print(f"Largest infinity norm of the error over all time levels: {error:.2e}")
+# (as in Langtangen and Linge 2017, Sec. 2.3.3). mmax and mmin reduce over all
+# MPI ranks
+e = Function(name='e', grid=grid, space_order=2)
+error = 0.
+for k in range(nt+1):
+    e.data[:] = exact(X, Y, Z, k*dt, Lx, Ly, Lz)
+    e.data[:] = u.data[k] - e.data[:]
+    error = max(error, mmax(e), -mmin(e))
+# Every rank holds the same value, so print it from rank 0 only
+if grid.distributor.myrank == 0:
+    print(f"Largest infinity norm of the error over all time levels: {error:.2e}")
 assert error < 1e-12
