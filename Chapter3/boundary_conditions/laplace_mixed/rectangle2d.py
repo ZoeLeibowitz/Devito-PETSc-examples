@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from devito import (Grid, Function, Eq, Operator, switchconfig,
-                    configuration, SubDomain, norm)
+                    configuration, SubDomain, norm, mmax, mmin)
 from devito.symbolics import retrieve_functions, INT
 
 from devito.petsc import petscsolve, EssentialBC
@@ -14,6 +14,8 @@ os.environ['CC'] = 'mpicc'
 
 
 # python3 rectangle2d.py -ksp_converged_reason -ksp_type cg -pc_type none -ksp_max_it 500000 -ksp_rtol 1e-11
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 rectangle2d.py
 
 # solves laplace equation in 2D with dirichlet and neumann boundary conditions
 # u(0,y) = 0
@@ -189,9 +191,8 @@ for nx, ny in zip(nx_values, ny_values):
     diff = Function(name='diff', grid=grid, space_order=2)
     diff.data[:] = u_exact.data[:] - u.data[:]
 
-    # Compute infinity norm using numpy
-    # TODO: Figure out how to compute the infinity norm using Devito
-    infinity_norm = np.linalg.norm(diff.data[:].ravel(), ord=np.inf)
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
+    infinity_norm = max(mmax(diff), -mmin(diff))
     infinity_norms.append(infinity_norm)
 
     # Compute discrete L2 norm (RMS error)
@@ -199,233 +200,32 @@ for nx, ny in zip(nx_values, ny_values):
     discrete_l2_norm = norm(diff) / np.sqrt(n_interior)
     discrete_l2_norms.append(discrete_l2_norm)
 
-    print(infinity_norm)
+    # Every rank holds the same values, so print them from rank 0 only
+    if grid.distributor.myrank == 0:
+        print(infinity_norm)
     # print(op.ccode)
-    
-print(infinity_norms)
-# print(ksp_iters)
 
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
-print(slope)
+if grid.distributor.myrank == 0:
+    print(infinity_norms)
+    print(slope)
 assert slope > 1.9
 assert slope < 2.1
 
-# Plot
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(
-    h, np.exp(intercept) * h**2,
-    'k--',
-    label='Reference line of slope 2'
-)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("laplace_mixed.png", dpi=200)
-plt.show()
-
-
-# Error vs iterations plot
-plt.figure(figsize=(6, 5))
-plt.semilogy(ksp_iters, infinity_norms, 'o-', color='darkgreen')
-plt.xlabel('KSP Iterations')
-plt.ylabel(r'Infinity Norm Error')
-plt.title('Error vs. KSP Iteration Count')
-plt.grid(True, which='both', ls='--')
-plt.tight_layout()
-plt.savefig("error_vs_iterations.png", dpi=200)
-plt.show()
-
-
-
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-
-
-
-plt.rcParams.update({
-    'font.size': 75, 
-    'axes.titlesize': 90,
-    'axes.labelsize': 85,
-    'xtick.labelsize': 60,
-    'ytick.labelsize': 60,   
-    'legend.fontsize': 70  
-})
-
-
-# Create large figure
-fig = plt.figure(figsize=(75, 35))  # Massive size
-
-# Use GridSpec for layout
-gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
-
-# Subplots
-ax0 = plt.subplot(gs[0])
-ax1 = plt.subplot(gs[1])
-cax = plt.subplot(gs[2])  # For colorbar
-
-# Devito solution
-c1 = ax0.contourf(X, Y, u.data[:], levels=100, cmap='viridis')
-ax0.set_title('Devito Solution')
-ax0.set_xlabel('x')
-ax0.set_ylabel('y')
-
-# Analytical solution
-c2 = ax1.contourf(X, Y, u_exact.data[:], levels=100, cmap='viridis')
-ax1.set_title('Analytical Solution')
-ax1.set_xlabel('x')
-ax1.set_ylabel('y')
-
-# Sync color scales
-# vmin = min(u.data[:].min(), u_exact.data[:].min())
-# vmax = max(u.data[:].max(), u_exact.data[:].max())
-# c1.set_clim(vmin, vmax)
-# c2.set_clim(vmin, vmax)
-
-# Colorbar
-cb = fig.colorbar(c2, cax=cax)
-cb.set_label('Field u')
-
-
-for ax in [ax0, ax1]:
-    ax.tick_params(axis='x', pad=20)
-    ax.tick_params(axis='y', pad=20)
-
-# Layout adjustment
-plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
-
-# Save output
-plt.savefig("compare.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
-
-
-
-
-# plot the difference on a single plot
-
-# Create large figure
-fig = plt.figure(figsize=(75, 35))  # Massive size
-
-# Use GridSpec for layout
-gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
-
-# Subplots
-ax0 = plt.subplot(gs[0])
-ax1 = plt.subplot(gs[1])
-cax = plt.subplot(gs[2])  # For colorbar
-
-# Devito solution
-c1 = ax0.contourf(X, Y, diff.data[:], levels=100, cmap='viridis')
-ax0.set_title('diff')
-ax0.set_xlabel('x')
-ax0.set_ylabel('y')
-
-# Analytical solution
-c2 = ax1.contourf(X, Y, diff.data[:], levels=100, cmap='viridis')
-ax1.set_title('diff')
-ax1.set_xlabel('x')
-ax1.set_ylabel('y')
-
-# Sync color scales
-# vmin = min(u.data[:].min(), u_exact.data[:].min())
-# vmax = max(u.data[:].max(), u_exact.data[:].max())
-# c1.set_clim(vmin, vmax)
-# c2.set_clim(vmin, vmax)
-
-# Colorbar
-cb = fig.colorbar(c2, cax=cax)
-cb.set_label('Field u')
-
-
-for ax in [ax0, ax1]:
-    ax.tick_params(axis='x', pad=20)
-    ax.tick_params(axis='y', pad=20)
-
-# Layout adjustment
-plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
-
-# Save output
-plt.savefig("diff.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
-
-
-import matplotlib.pyplot as plt
-import numpy as np
-
-from matplotlib import cm
-
-from mpl_toolkits.mplot3d import Axes3D
-
-plt.style.use('_mpl-gallery')
-
-Z = u_exact.data[:]
-
-fig = plt.figure(figsize=(20, 15))  # Adjust as needed
-ax = fig.add_subplot(111, projection='3d')
-
-surf = ax.plot_surface(X, Y, Z, cmap=cm.Blues, edgecolor='k', linewidth=0.5)
-
-# Axis labels
-ax.set_xlabel('x', labelpad=20, fontsize=30)
-ax.set_ylabel('y', labelpad=20, fontsize=30)
-ax.set_zlabel('u(x, y)', labelpad=20, fontsize=30)
-
-# Tick font size
-ax.tick_params(axis='both', labelsize=20)
-
-# Optional: add a color bar
-fig.colorbar(surf, shrink=0.5, aspect=10, pad=0.1)
-
-# Save
-plt.savefig("exact_solution.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
-
-
-
-# plot devito solution
-
-Z = u.data[:]
-
-fig = plt.figure(figsize=(20, 15))  # Adjust as needed
-ax = fig.add_subplot(111, projection='3d')
-
-surf = ax.plot_surface(X, Y, Z, cmap=cm.Blues, edgecolor='k', linewidth=0.5)
-
-# Axis labels
-ax.set_xlabel('x', labelpad=20, fontsize=30)
-ax.set_ylabel('y', labelpad=20, fontsize=30)
-ax.set_zlabel('u(x, y)', labelpad=20, fontsize=30)
-
-# Tick font size
-ax.tick_params(axis='both', labelsize=20)
-
-# Optional: add a color bar
-fig.colorbar(surf, shrink=0.5, aspect=10, pad=0.1)
-
-# Save
-plt.savefig("devito_solution.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
-
-
-Z = diff.data[:]
-
-fig = plt.figure(figsize=(20, 15))  # Adjust as needed
-ax = fig.add_subplot(111, projection='3d')
-
-surf = ax.plot_surface(X, Y, Z, cmap=cm.Blues, edgecolor='k', linewidth=0.5)
-
-# Axis labels
-ax.set_xlabel('x', labelpad=20, fontsize=30)
-ax.set_ylabel('y', labelpad=20, fontsize=30)
-ax.set_zlabel('u(x, y)', labelpad=20, fontsize=30)
-
-# Tick font size
-ax.tick_params(axis='both', labelsize=20)
-
-# Optional: add a color bar
-fig.colorbar(surf, shrink=0.5, aspect=10, pad=0.1)
-
-# Save
-plt.savefig("diff_contour.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
+# The figure is made in serial runs only, so that parallel runs do not
+# overwrite it
+if grid.distributor.nprocs == 1:
+    # Plot
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(
+        h, np.exp(intercept) * h**2,
+        'k--',
+        label='Reference line of slope 2'
+    )
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("laplace_mixed.png", dpi=200)
+    plt.show()

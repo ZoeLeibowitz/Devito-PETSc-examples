@@ -157,7 +157,7 @@ jobs:
           -w /workspace/Chapter3/boundary_conditions/laplace_mixed \
           -u $(id -u):$(id -g) \
           $DOCKER_IMAGE \
-          mpiexec --oversubscribe -n $MPI_N python3 rectangle2d_mpi.py
+          mpiexec --oversubscribe -n $MPI_N python3 rectangle2d.py
 
     - name: Run boundary_conditions/laplace_mixed - parallel - constrain bcs
       run: |
