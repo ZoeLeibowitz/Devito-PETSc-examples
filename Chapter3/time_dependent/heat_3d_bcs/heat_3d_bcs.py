@@ -3,14 +3,17 @@
 # ref -> A Numerical Solution of Three-Dimensional Unsteady State Heat Equation, E. G. Tsega, IJM2C 11(1), 49-60, 2021
 
 # Same as heat_3d_bcs_without_border.py but using Border
+
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 heat_3d_bcs.py
 import os
 import numpy as np
 import sympy as sp
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
-from devito import (Grid, TimeFunction, Eq, Operator, Border, configuration,
-                    exp, sin)
+from devito import (Grid, Function, TimeFunction, Eq, Operator, Border,
+                    configuration, exp, sin, mmax, mmin)
 from devito.petsc import petscsolve, EssentialBC
 from devito.petsc.initialize import PetscInitialize
 
@@ -47,7 +50,11 @@ def solve(scheme):
 
     # time dependent boundary values: the exact solution at the target's time level
     t = grid.time_dim
-    x, y, z = (d*d.spacing for d in grid.dimensions)
+    # Coordinates of the grid points, held in Functions, so that under MPI each
+    # rank has the coordinates of its own part of the grid
+    x, y, z = (Function(name=f'{d.name}_coord', grid=grid, space_order=2)
+               for d in grid.dimensions)
+    x.data[:], y.data[:], z.data[:] = X, Y, Z
     g = exp(-sp.pi**2*(t + 1)*t.spacing/3) * sin(sp.pi*(x + y + z)/3) + x*y*z
     bc = EssentialBC(u.forward, g, subdomain=Border(grid, 1))
 
@@ -58,72 +65,84 @@ def solve(scheme):
     u.data[0] = exact(X, Y, Z, 0.)
     op.apply(dt=dt, time_M=nt-1)
 
-    # keep plotted times
-    return {time: np.array(u.data[int(round(time/dt))]) for time in times}
+    # keep plotted times (under MPI, this rank's part of the grid)
+    return {time: u.data[int(round(time/dt))] for time in times}
+
+
+def max_error(values, time):
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
+    e = Function(name='e', grid=grid, space_order=2)
+    e.data[:] = exact(X, Y, Z, time)
+    e.data[:] = values - e.data[:]
+    return max(mmax(e), -mmin(e))
 
 
 solutions = {}
 for scheme in ('BTCS', 'CN'):
     solutions[scheme] = solve(scheme)
-    errors = [np.abs(solutions[scheme][time] - exact(X, Y, Z, time)).max()
-              for time in times]
-    print('%-4s ||e||_inf at t = %s: %s'
-          % (scheme, ', '.join('%g' % time for time in times),
-             ' '.join('%.3e' % e for e in errors)))
+    errors = [max_error(solutions[scheme][time], time) for time in times]
+    # Every rank holds the same values, so print them from rank 0 only
+    if grid.distributor.myrank == 0:
+        print('%-4s ||e||_inf at t = %s: %s'
+              % (scheme, ', '.join('%g' % time for time in times),
+                 ' '.join('%.3e' % e for e in errors)))
     # Boundary values one time step behind would give errors of about 3e-4
     assert max(errors) < 5e-5
 
 
-### plotting, laid out as Figures 4 and 5 of the reference
-plt.rcParams['font.size'] = 16
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if grid.distributor.nprocs == 1:
+    ### plotting, laid out as Figures 4 and 5 of the reference
+    plt.rcParams['font.size'] = 16
 
-# Solutions along the vertical centreline of the cube (x = 0.5, y = 0.5, 0 <= z <= 1)
-m = (n - 1)//2
-line_colours = ('r', 'm', 'c', 'b')
-exact_colours = ('b', 'g', 'y', 'k')
-plt.figure(figsize=(10.0, 7.0))
-for time, lc, ec in zip(times, line_colours, exact_colours):
-    plt.plot(coords, solutions['BTCS'][time][m, m, :], color=lc, linewidth=2,
-             label=f'BTCS t={time}')
-    plt.plot(coords, solutions['CN'][time][m, m, :], color=lc, linewidth=2,
-             linestyle='--', label=f'CN t={time}')
-    plt.plot(coords, exact(0.5, 0.5, coords, time), color=ec, marker='*',
-             linestyle='none', markersize=8, label=f'Exact t={time}')
-plt.xlabel('z')
-plt.ylabel('Temperature')
-plt.xlim(0., 1.)
-plt.ylim(0., 1.6)
-plt.legend(fontsize=8, loc='upper left')
-plt.savefig('heat_3d_bcs_centreline.png', bbox_inches='tight', dpi=200)
+    # Solutions along the vertical centreline of the cube (x = 0.5, y = 0.5, 0 <= z <= 1)
+    m = (n - 1)//2
+    line_colours = ('r', 'm', 'c', 'b')
+    exact_colours = ('b', 'g', 'y', 'k')
+    plt.figure(figsize=(10.0, 7.0))
+    for time, lc, ec in zip(times, line_colours, exact_colours):
+        plt.plot(coords, solutions['BTCS'][time][m, m, :], color=lc, linewidth=2,
+                 label=f'BTCS t={time}')
+        plt.plot(coords, solutions['CN'][time][m, m, :], color=lc, linewidth=2,
+                 linestyle='--', label=f'CN t={time}')
+        plt.plot(coords, exact(0.5, 0.5, coords, time), color=ec, marker='*',
+                 linestyle='none', markersize=8, label=f'Exact t={time}')
+    plt.xlabel('z')
+    plt.ylabel('Temperature')
+    plt.xlim(0., 1.)
+    plt.ylim(0., 1.6)
+    plt.legend(fontsize=8, loc='upper left')
+    plt.savefig('heat_3d_bcs_centreline.png', bbox_inches='tight', dpi=200)
 
-# Solution on the six faces of the cube, BTCS, CN and exact at each time
-fields = {'BTCS': solutions['BTCS'], 'CN': solutions['CN'],
-          'Exact': {time: exact(X, Y, Z, time) for time in times}}
-norm = mpl.colors.Normalize(vmin=0.0, vmax=1.0)
-cmap = plt.cm.jet
-
-
-def plot_cube_faces(ax, data):
-    for face in (np.s_[0, :, :], np.s_[-1, :, :], np.s_[:, 0, :],
-                 np.s_[:, -1, :], np.s_[:, :, 0], np.s_[:, :, -1]):
-        ax.plot_surface(X[face], Y[face], Z[face], facecolors=cmap(norm(data[face])),
-                        rstride=1, cstride=1, shade=False, alpha=0.95)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.set_zlim(0, 1)
-    ax.set_xlabel('x')
-    ax.set_ylabel('y')
-    ax.set_zlabel('z')
+    # Solution on the six faces of the cube, BTCS, CN and exact at each time
+    fields = {'BTCS': solutions['BTCS'], 'CN': solutions['CN'],
+              'Exact': {time: exact(X, Y, Z, time) for time in times}}
+    norm = mpl.colors.Normalize(vmin=0.0, vmax=1.0)
+    cmap = plt.cm.jet
 
 
-fig = plt.figure(figsize=(18, 16))
-for i, time in enumerate(times):
-    for j, (name, field) in enumerate(fields.items()):
-        ax = fig.add_subplot(len(times), len(fields), i*len(fields) + j + 1,
-                             projection='3d')
-        plot_cube_faces(ax, field[time])
-        ax.set_title(f'{name} Solution (t={time})')
-        fig.colorbar(mpl.cm.ScalarMappable(cmap=cmap, norm=norm), ax=ax, shrink=0.6,
-                     aspect=10, pad=0.1, label='Temperature')
-plt.tight_layout()
-plt.savefig('heat_3d_bcs_cubes.png', bbox_inches='tight', dpi=200)
+    def plot_cube_faces(ax, data):
+        for face in (np.s_[0, :, :], np.s_[-1, :, :], np.s_[:, 0, :],
+                     np.s_[:, -1, :], np.s_[:, :, 0], np.s_[:, :, -1]):
+            ax.plot_surface(X[face], Y[face], Z[face], facecolors=cmap(norm(data[face])),
+                            rstride=1, cstride=1, shade=False, alpha=0.95)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_zlim(0, 1)
+        ax.set_xlabel('x')
+        ax.set_ylabel('y')
+        ax.set_zlabel('z')
+
+
+    fig = plt.figure(figsize=(18, 16))
+    for i, time in enumerate(times):
+        for j, (name, field) in enumerate(fields.items()):
+            ax = fig.add_subplot(len(times), len(fields), i*len(fields) + j + 1,
+                                 projection='3d')
+            plot_cube_faces(ax, field[time])
+            ax.set_title(f'{name} Solution (t={time})')
+            fig.colorbar(mpl.cm.ScalarMappable(cmap=cmap, norm=norm), ax=ax, shrink=0.6,
+                         aspect=10, pad=0.1, label='Temperature')
+    plt.tight_layout()
+    plt.savefig('heat_3d_bcs_cubes.png', bbox_inches='tight', dpi=200)

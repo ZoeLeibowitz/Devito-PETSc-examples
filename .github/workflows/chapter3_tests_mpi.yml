@@ -189,6 +189,17 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 heat_2d.py
 
+    ##################### time_dependent/heat_3d_bcs #####################
+    - name: Run time_dependent/heat_3d_bcs - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/time_dependent/heat_3d_bcs \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 heat_3d_bcs.py
+
     ################################## 331 (mixed petscsolve) ##################################
 
     - name: Run coupled/biharmonic - parallel
