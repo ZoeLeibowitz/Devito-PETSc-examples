@@ -58,6 +58,26 @@ jobs:
           $DOCKER_IMAGE \
           python3 poisson_2d.py
 
+    # Run multigrid/fmg_2d - serial
+    - name: Run multigrid/fmg_2d - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter5/multigrid \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 fmg_2d.py
+
+    # Run multigrid/fmg_3d - serial
+    - name: Run multigrid/fmg_3d - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter5/multigrid \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 fmg_3d.py
+
     # Configure Git for commits
     - name: Configure git
       run: |
