@@ -2,7 +2,7 @@ import os
 import numpy as np
 
 from devito import (Grid, Function, Eq, Operator, switchconfig,
-                    configuration, SubDomain, norm)
+                    configuration, SubDomain, norm, mmax, mmin)
 
 from devito.petsc import petscsolve, EssentialBC
 from devito.petsc.initialize import PetscInitialize
@@ -15,6 +15,8 @@ os.environ['CC'] = 'mpicc'
 
 
 # python3 poisson_collatz.py -ksp_converged_reason -ksp_type cg -ksp_rtol 1e-13 -pc_type none
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 poisson_collatz.py
 # ref - Gupta (1984), A fourth-order Poisson solver, J. Comput. Phys. 55(1), https://doi.org/10.1016/0021-9991(84)90022-6
 # -(d2p/dx2 + d2p/dy2) = f on [0, 16]^2, p = 0 on the boundary, with
 # f = -sin(pi x/8) sin(pi y/8) and p = -[2 (pi/8)^2]^(-1) sin(pi x/8) sin(pi y/8)
@@ -194,98 +196,105 @@ for n in n_values:
     diff = Function(name='diff', grid=grid, space_order=so)
     diff.data[:] = p_exact.data[:] - p.data[:]
 
-    # Compute infinity norm using numpy
-    infinity_norm = np.linalg.norm(diff.data[:].ravel(), ord=np.inf)
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
+    infinity_norm = max(mmax(diff), -mmin(diff))
     infinity_norms.append(infinity_norm)
-    print(infinity_norm)
 
     # Compute discrete L2 norm (RMS error)
     n_interior = np.prod([s - 1 for s in grid.shape])
     discrete_l2_norm = norm(diff) / np.sqrt(n_interior)
     discrete_l2_norms.append(discrete_l2_norm)
-    print(discrete_l2_norm)
+
+    # Every rank holds the same values, so print them from rank 0 only
+    if grid.distributor.myrank == 0:
+        print(infinity_norm)
+        print(discrete_l2_norm)
 
 
-print(infinity_norms)
+if grid.distributor.myrank == 0:
+    print(infinity_norms)
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
 
 
 assert slope > 3.9
 assert slope < 4.1
 
-# Plot
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(
-    h, np.exp(intercept) * h**4,
-    'k--',
-    label='Reference line of slope 4'
-)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("compact_fourth_order.png", dpi=200)
-plt.show()
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if grid.distributor.nprocs == 1:
+    # Plot
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(
+        h, np.exp(intercept) * h**4,
+        'k--',
+        label='Reference line of slope 4'
+    )
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("compact_fourth_order.png", dpi=200)
+    plt.show()
 
 
 
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
+    import matplotlib.pyplot as plt
+    import matplotlib.gridspec as gridspec
 
 
 
-plt.rcParams.update({
-    'font.size': 75, 
-    'axes.titlesize': 90,
-    'axes.labelsize': 85,
-    'xtick.labelsize': 60,
-    'ytick.labelsize': 60,   
-    'legend.fontsize': 70  
-})
+    plt.rcParams.update({
+        'font.size': 75, 
+        'axes.titlesize': 90,
+        'axes.labelsize': 85,
+        'xtick.labelsize': 60,
+        'ytick.labelsize': 60,   
+        'legend.fontsize': 70  
+    })
 
 
-# Create large figure
-fig = plt.figure(figsize=(75, 35))  # Massive size
+    # Create large figure
+    fig = plt.figure(figsize=(75, 35))  # Massive size
 
-# Use GridSpec for layout
-gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
+    # Use GridSpec for layout
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
 
-# Subplots
-ax0 = plt.subplot(gs[0])
-ax1 = plt.subplot(gs[1])
-cax = plt.subplot(gs[2])  # For colorbar
+    # Subplots
+    ax0 = plt.subplot(gs[0])
+    ax1 = plt.subplot(gs[1])
+    cax = plt.subplot(gs[2])  # For colorbar
 
-# Devito solution
-c1 = ax0.contourf(X, Y, p.data[:], levels=100, cmap='viridis')
-ax0.set_title('Devito Solution')
-ax0.set_xlabel('x')
-ax0.set_ylabel('y')
+    # Devito solution
+    c1 = ax0.contourf(X, Y, p.data[:], levels=100, cmap='viridis')
+    ax0.set_title('Devito Solution')
+    ax0.set_xlabel('x')
+    ax0.set_ylabel('y')
 
-# Exact solution
-c2 = ax1.contourf(X, Y, p_exact.data[:], levels=100, cmap='viridis')
-ax1.set_title('Exact Solution')
-ax1.set_xlabel('x')
-ax1.set_ylabel('y')
+    # Exact solution
+    c2 = ax1.contourf(X, Y, p_exact.data[:], levels=100, cmap='viridis')
+    ax1.set_title('Exact Solution')
+    ax1.set_xlabel('x')
+    ax1.set_ylabel('y')
 
-# Sync color scales
-vmin = min(p.data[:].min(), p_exact.data[:].min())
-vmax = max(p.data[:].max(), p_exact.data[:].max())
-c1.set_clim(vmin, vmax)
-c2.set_clim(vmin, vmax)
+    # Sync color scales
+    vmin = min(p.data[:].min(), p_exact.data[:].min())
+    vmax = max(p.data[:].max(), p_exact.data[:].max())
+    c1.set_clim(vmin, vmax)
+    c2.set_clim(vmin, vmax)
 
-# Colorbar
-cb = fig.colorbar(c2, cax=cax)
-cb.set_label('Field p')
+    # Colorbar
+    cb = fig.colorbar(c2, cax=cax)
+    cb.set_label('Field p')
 
 
-for ax in [ax0, ax1]:
-    ax.tick_params(axis='x', pad=20)
-    ax.tick_params(axis='y', pad=20)
+    for ax in [ax0, ax1]:
+        ax.tick_params(axis='x', pad=20)
+        ax.tick_params(axis='y', pad=20)
 
-# Layout adjustment
-plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
+    # Layout adjustment
+    plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
 
-# Save output
-plt.savefig("poisson_collatz_compare.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
+    # Save output
+    plt.savefig("poisson_collatz_compare.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
+    plt.show()

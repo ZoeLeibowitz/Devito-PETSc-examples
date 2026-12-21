@@ -145,7 +145,7 @@ jobs:
           -w /workspace/Chapter3/higher_order/compact \
           -u $(id -u):$(id -g) \
           $DOCKER_IMAGE \
-          mpiexec --oversubscribe -n $MPI_N python3 poisson_collatz_mpi.py
+          mpiexec --oversubscribe -n $MPI_N python3 poisson_collatz.py
 
     - name: Run higher_order/compact - parallel - constrain bcs
       run: |
