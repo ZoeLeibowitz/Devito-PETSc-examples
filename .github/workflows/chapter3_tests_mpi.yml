@@ -256,7 +256,7 @@ jobs:
           -w /workspace/Chapter3/coupled/biharmonic \
           -u $(id -u):$(id -g) \
           $DOCKER_IMAGE \
-          mpiexec --oversubscribe -n $MPI_N python3 biharmonic_mpi.py
+          mpiexec --oversubscribe -n $MPI_N python3 biharmonic.py
 
     - name: Run coupled/biharmonic - parallel - constrain bcs
       run: |
