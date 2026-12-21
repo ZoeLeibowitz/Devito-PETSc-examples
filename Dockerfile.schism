@@ -1,0 +1,20 @@
+##############################################################
+# Dockerfile.schism: Adds schismpro on top of an existing
+# devito+petsc image
+##############################################################
+
+ARG base=zoeleibowitz/devito-petsc:geometric_multigrid
+
+FROM $base
+
+USER root
+
+# Build context must be the local schismpro checkout itself, e.g. from Thesis/:
+#   docker build -f Dockerfile.schism -t zoeleibowitz/devito-petsc-schism:geometric_multigrid ~/repos/schismpro
+COPY . /opt/schism
+
+RUN /venv/bin/pip install --no-cache-dir networkx && \
+    /venv/bin/pip install --no-cache-dir --no-deps -e /opt/schism && \
+    rm -rf /opt/schism/.git ~/.cache/pip
+
+USER app

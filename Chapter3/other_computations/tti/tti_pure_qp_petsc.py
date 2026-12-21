@@ -136,7 +136,11 @@ bc += [EssentialBC(q, 0., subdomain=model.grid.subdomains['subright'])]
 
 
 update_q = Eq(q.laplacian(order=2), p.forward, subdomain=model.grid.interior)
-petsc = petscsolve([update_q] + bc, target=q, solver_parameters={'ksp_rtol': 1e-12, 'ksp_type': 'cg'}, options_prefix='poisson')
+# ksp_error_if_not_converged stops the run if the solve fails to converge at any time step
+petsc = petscsolve([update_q] + bc, target=q,
+                   solver_parameters={'ksp_rtol': 1e-12, 'ksp_type': 'cg',
+                                      'ksp_error_if_not_converged': None},
+                   options_prefix='poisson')
 
 
 # set source and receivers

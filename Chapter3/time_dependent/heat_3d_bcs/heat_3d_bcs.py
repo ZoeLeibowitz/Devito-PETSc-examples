@@ -70,6 +70,8 @@ for scheme in ('BTCS', 'CN'):
     print('%-4s ||e||_inf at t = %s: %s'
           % (scheme, ', '.join('%g' % time for time in times),
              ' '.join('%.3e' % e for e in errors)))
+    # Boundary values one time step behind would give errors of about 3e-4
+    assert max(errors) < 5e-5
 
 
 ### plotting, laid out as Figures 4 and 5 of the reference

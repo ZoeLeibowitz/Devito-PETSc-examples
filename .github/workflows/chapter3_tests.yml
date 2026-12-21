@@ -8,12 +8,15 @@ on:
     paths-ignore:
       - 'Chapter3/dimensions/**/*.png'
       - 'Chapter3/boundary_conditions/**/*.png'
+      - 'Chapter3/singular_systems/**/*.png'
       - 'Chapter3/higher_order/**/*.png'
       - 'Chapter3/time_dependent/**/*.png'
       - 'Chapter3/nonlinear/**/*.png'
 
 
       - 'Chapter3/coupled/**/*.png'
+      - 'Chapter3/other_computations/**/*.png'
+      - 'Chapter3/libraries/**/*.png'
 
   schedule:
     # Runs every Monday at 00:00 UTC
@@ -24,6 +27,8 @@ env:
   # temporary test with geometric_multigrid image
   DOCKER_IMAGE: zoeleibowitz/devito-petsc:geometric_multigrid
   # DOCKER_IMAGE: devitocodes/devito-petsc:latest
+  # The same image with Schism added, for the Schism case only
+  DOCKER_IMAGE_SCHISM: zoeleibowitz/devito-petsc-schism:geometric_multigrid
 
 jobs:
   run-chapter3:
@@ -215,6 +220,27 @@ jobs:
           $DOCKER_IMAGE \
           python3 biharmonic.py
 
+    # Run other_computations/tti - serial
+    - name: Run other_computations/tti - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/other_computations/tti \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 tti_pure_qp_petsc.py
+
+    # Run libraries/schism - serial, in the image with Schism added
+    - name: Run libraries/schism - serial
+      run: |
+        docker pull $DOCKER_IMAGE_SCHISM
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/libraries/schism \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE_SCHISM \
+          python3 implicit_heat_disc.py
+
     # Configure Git for commits
     - name: Configure git
       run: |
@@ -230,11 +256,14 @@ jobs:
         git add Chapter3/dimensions/*/*.png
     
         git add Chapter3/boundary_conditions/*/*.png
+        git add Chapter3/singular_systems/*/*.png
         git add Chapter3/higher_order/*/*.png
         git add Chapter3/time_dependent/*/*.png
         git add Chapter3/nonlinear/*/*.png
 
         git add Chapter3/coupled/*/*.png
+        git add Chapter3/other_computations/*/*.png
+        git add Chapter3/libraries/*/*.png
 
         if git diff --cached --quiet; then
           echo "No changes to commit, skipping PR."
