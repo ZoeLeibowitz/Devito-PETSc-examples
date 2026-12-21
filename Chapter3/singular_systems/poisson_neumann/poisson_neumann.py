@@ -4,7 +4,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from devito.symbolics import retrieve_functions, INT
-from devito import configuration, Operator, Eq, Grid, Function, SubDomain
+from devito import (configuration, Operator, Eq, Grid, Function, SubDomain,
+                    mmax, mmin, sumall)
+from devito.mpi import MPI
 from devito.petsc import petscsolve, NullSpace
 from devito.petsc.initialize import PetscInitialize
 configuration['compiler'] = 'custom'
@@ -21,8 +23,14 @@ os.environ['CC'] = 'mpicc'
 # The null space and the null space of the transpose are both passed to
 # petscsolve, and the error is measured up to a constant.
 
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 poisson_neumann.py
+
 
 PetscInitialize()
+
+# Every rank holds the same values, so print them from rank 0 only
+rank0 = MPI.COMM_WORLD.rank == 0
 
 
 Lx = 1.
@@ -266,11 +274,16 @@ def solve(n, nullspace=None, transpose_nullspace=None, solver_parameters=None):
 
     # The solution is only defined up to a constant, so the error is
     # measured up to a constant by removing its mean
-    error = u.data[:] - analytical_solution(X, Y)
-    infinity_norm = np.abs(error - error.mean()).max()
+    u_exact = Function(name='u_exact', grid=grid, space_order=so, dtype=np.float64)
+    u_exact.data[:] = analytical_solution(X, Y)
+    error = Function(name='error', grid=grid, space_order=so, dtype=np.float64)
+    error.data[:] = u.data[:] - u_exact.data[:]
+    # sumall, mmax and mmin reduce over all MPI ranks
+    mean = sumall(error) / n**2
+    infinity_norm = max(mmax(error) - mean, mean - mmin(error))
 
     return (infinity_norm, info.KSPGetIterationNumber,
-            info.KSPGetConvergedReason, np.sum(u.data[:]))
+            info.KSPGetConvergedReason, sumall(u))
 
 
 nsp = NullSpace(constant=True)
@@ -286,7 +299,8 @@ for name, kwargs in (('no null spaces', {}),
                      ('null space only', {'nullspace': nsp})):
     for n in n_values[:4]:
         _, its, reason, _ = solve(n, solver_parameters=solver_parameters, **kwargs)
-        print(f'{name:16s} n = {n:4d}  iterations = {its:5d}  reason = {reason}')
+        if rank0:
+            print(f'{name:16s} n = {n:4d}  iterations = {its:5d}  reason = {reason}')
         assert reason < 0
 
 # With both null spaces CG converges, and the solution has zero mean
@@ -294,27 +308,32 @@ infinity_norms = []
 for n in n_values:
     err, its, reason, total = solve(n, nullspace=nsp, transpose_nullspace=nsp,
                                     solver_parameters=solver_parameters)
-    print(f'both null spaces n = {n:4d}  iterations = {its:5d}  reason = {reason}  '
-          f'sum(u) = {total:+.1e}  ||e||_inf = {err:.3e}')
+    if rank0:
+        print(f'both null spaces n = {n:4d}  iterations = {its:5d}  reason = {reason}  '
+              f'sum(u) = {total:+.1e}  ||e||_inf = {err:.3e}')
     assert reason > 0
     infinity_norms.append(err)
 
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
-print('observed order', slope)
+if rank0:
+    print('observed order', slope)
 assert slope > 1.9
 assert slope < 2.1
 
 
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(
-    h, np.exp(intercept) * h**2,
-    'k--',
-    label='Reference line of slope 2'
-)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("poisson_neumann.png", dpi=200)
-plt.show()
+# The figure is made in serial runs only, so that parallel runs do not
+# overwrite it
+if MPI.COMM_WORLD.size == 1:
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(
+        h, np.exp(intercept) * h**2,
+        'k--',
+        label='Reference line of slope 2'
+    )
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("poisson_neumann.png", dpi=200)
+    plt.show()

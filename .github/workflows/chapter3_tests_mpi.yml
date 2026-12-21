@@ -93,7 +93,16 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 3d_poisson.py
 
-    # TODO: insert 315 parallel tests
+    ##################### singular_systems/poisson_neumann #####################
+    - name: Run singular_systems/poisson_neumann - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/singular_systems/poisson_neumann \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 poisson_neumann.py
 
     ##################### boundary_conditions/helmholtz_neumann #####################
     - name: Run boundary_conditions/helmholtz_neumann - parallel
