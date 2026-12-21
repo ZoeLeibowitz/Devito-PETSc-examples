@@ -3,11 +3,16 @@
 # Grid spacing and time step refined together:
 # space: dt = 16 h^2 (FTCS, BTCS, CN), so the time error is O(h^2) for every scheme
 # time: h = dt/4 (BTCS, CN)
+
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 heat_2d.py
 import os
 import numpy as np
 import matplotlib.pyplot as plt
 
-from devito import Grid, TimeFunction, Eq, Operator, Border, configuration
+from devito import (Grid, Function, TimeFunction, Eq, Operator, Border,
+                    configuration, mmax, mmin)
+from devito.mpi import MPI
 from devito.petsc import petscsolve, EssentialBC
 from devito.petsc.initialize import PetscInitialize
 
@@ -15,6 +20,9 @@ configuration['compiler'] = 'custom'
 os.environ['CC'] = 'mpicc'
 
 PetscInitialize()
+
+# Every rank holds the same values, so print them from rank 0 only
+rank0 = MPI.COMM_WORLD.rank == 0
 
 alpha = 0.1
 T = 2.0
@@ -50,10 +58,20 @@ def exact(X, Y, t):
     return np.exp(-2*np.pi**2*alpha**2*t) * np.sin(np.pi*X) * np.sin(np.pi*Y)
 
 
+def max_abs(u, level, values=0.):
+    # Largest absolute value of u at the given time level minus values, which
+    # may be an array over the whole grid. mmax and mmin reduce over all MPI
+    # ranks
+    e = Function(name='e', grid=u.grid, space_order=2)
+    e.data[:] = values
+    e.data[:] = u.data[level] - e.data[:]
+    return max(mmax(e), -mmin(e))
+
+
 def max_error(n, scheme, nt):
     u, op, X, Y = heat_operator(n, scheme)
     op.apply(dt=T/nt, time_M=nt-1)
-    return np.abs(u.data[nt % 2] - exact(X, Y, T)).max()
+    return max_abs(u, nt % 2, exact(X, Y, T))
 
 
 def observed_order(steps, errors):
@@ -71,8 +89,9 @@ for scheme in ('FTCS', 'BTCS', 'CN'):
     errors = [max_error(n, scheme, (n-1)**2 // 8) for n in ns]
     space[scheme] = (hs, errors)
     slope = observed_order(hs, errors)
-    print('space %-4s ||e||_inf %s  order %.3f'
-          % (scheme, ' '.join('%.3e' % e for e in errors), slope))
+    if rank0:
+        print('space %-4s ||e||_inf %s  order %.3f'
+              % (scheme, ' '.join('%.3e' % e for e in errors), slope))
     assert abs(slope - theoretical_order['space'][scheme]) < 0.1
 
 # Convergence in time, h = dt/4, so dt = T/nt with nt = (n - 1)/2
@@ -83,8 +102,9 @@ for scheme in ('BTCS', 'CN'):
     errors = [max_error(n, scheme, (n-1) // 2) for n in ns]
     time[scheme] = (dts, errors)
     slope = observed_order(dts, errors)
-    print('time  %-4s ||e||_inf %s  order %.3f'
-          % (scheme, ' '.join('%.3e' % e for e in errors), slope))
+    if rank0:
+        print('time  %-4s ||e||_inf %s  order %.3f'
+              % (scheme, ' '.join('%.3e' % e for e in errors), slope))
     assert abs(slope - theoretical_order['time'][scheme]) < 0.1
 
 
@@ -93,28 +113,33 @@ n, dt, nt = 41, 0.05, 40
 for scheme in ('FTCS', 'BTCS', 'CN'):
     u, op, X, Y = heat_operator(n, scheme)
     op.apply(dt=dt, time_M=nt-1)
-    print('dt = %g, %-4s max|u(T)| = %.3e, exact %.3e'
-          % (dt, scheme, np.abs(u.data[nt % 2]).max(), exact(X, Y, nt*dt).max()))
+    umax = max_abs(u, nt % 2)
+    if rank0:
+        print('dt = %g, %-4s max|u(T)| = %.3e, exact %.3e'
+              % (dt, scheme, umax, exact(X, Y, nt*dt).max()))
 
 
 
-#### plotting
-# One figure for the orders in space and one for the orders in time. Each scheme
-# keeps the same default colour in both
-colour = {'FTCS': 'C0', 'BTCS': 'C1', 'CN': 'C2'}
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if MPI.COMM_WORLD.size == 1:
+    #### plotting
+    # One figure for the orders in space and one for the orders in time. Each scheme
+    # keeps the same default colour in both
+    colour = {'FTCS': 'C0', 'BTCS': 'C1', 'CN': 'C2'}
 
-for name, results, xlabel in (('space', space, r'Grid spacing $h$'),
-                              ('time', time, r'Time step $\Delta t$')):
-    plt.figure(figsize=(6, 5))
-    for k, (scheme, (steps, errors)) in enumerate(results.items()):
-        slope = observed_order(steps, errors)
-        plt.loglog(steps, errors, 'o-', color=colour[scheme],
-                   label=rf'{scheme}, $\hat{{q}} = {slope:.3f}$')
-        q = theoretical_order[name][scheme]
-        plt.loglog(steps, errors[0]*(steps/steps[0])**q, 'k--', lw=0.8,
-                   label=r'Reference lines of slope $q$' if k == len(results) - 1 else None)
-    plt.xlabel(xlabel)
-    plt.ylabel(r'$\|e\|_\infty$')
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(f'heat_2d_{name}.png', dpi=200)
+    for name, results, xlabel in (('space', space, r'Grid spacing $h$'),
+                                  ('time', time, r'Time step $\Delta t$')):
+        plt.figure(figsize=(6, 5))
+        for k, (scheme, (steps, errors)) in enumerate(results.items()):
+            slope = observed_order(steps, errors)
+            plt.loglog(steps, errors, 'o-', color=colour[scheme],
+                       label=rf'{scheme}, $\hat{{q}} = {slope:.3f}$')
+            q = theoretical_order[name][scheme]
+            plt.loglog(steps, errors[0]*(steps/steps[0])**q, 'k--', lw=0.8,
+                       label=r'Reference lines of slope $q$' if k == len(results) - 1 else None)
+        plt.xlabel(xlabel)
+        plt.ylabel(r'$\|e\|_\infty$')
+        plt.legend()
+        plt.tight_layout()
+        plt.savefig(f'heat_2d_{name}.png', dpi=200)

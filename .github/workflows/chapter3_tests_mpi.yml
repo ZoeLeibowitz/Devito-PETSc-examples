@@ -178,7 +178,16 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 rectangle2d_constrain_mpi.py
 
-    ################################## insert time dependent parallel tests ##################################
+    ##################### time_dependent/heat_2d #####################
+    - name: Run time_dependent/heat_2d - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/time_dependent/heat_2d \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 heat_2d.py
 
     ################################## 331 (mixed petscsolve) ##################################
 
