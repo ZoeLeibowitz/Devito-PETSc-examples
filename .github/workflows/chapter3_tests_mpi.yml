@@ -91,7 +91,7 @@ jobs:
           -w /workspace/Chapter3/dimensions/poisson_3d \
           -u $(id -u):$(id -g) \
           $DOCKER_IMAGE \
-          mpiexec --oversubscribe -n $MPI_N python3 3d_poisson_mpi.py
+          mpiexec --oversubscribe -n $MPI_N python3 3d_poisson.py
 
     # TODO: insert 315 parallel tests
 

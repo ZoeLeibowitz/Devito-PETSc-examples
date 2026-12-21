@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from devito import (Grid, Function, Eq, Operator, switchconfig,
-                    configuration, SubDomain, Border, norm, mmax)
+                    configuration, SubDomain, Border, norm, mmax, mmin)
 
 from devito.petsc import petscsolve, EssentialBC
 from devito.petsc.initialize import PetscInitialize
@@ -22,6 +22,9 @@ os.environ['CC'] = 'mpicc'
 
 # Manufactured solution: u(x,y,z) = -xe^(y+z), with corresponding RHS f(x,y,z) = 2.0*xe^(y+z)
 # ref - https://github.com/bueler/p4pdes/blob/master/c/ch6/fish.c
+
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 3d_poisson.py
 
 PetscInitialize()
 
@@ -172,9 +175,9 @@ for n in n_values:
     diff = Function(name='diff', grid=grid, space_order=2)
     diff.data[:] = u_exact.data[:] - u.data[:]
 
-    # # Compute infinity norm using numpy
-    # # TODO: Figure out how to compute the infinity norm using Devito
-    infinity_norm = np.linalg.norm(diff.data[:].ravel(), ord=np.inf)
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks,
+    # whereas under MPI diff.data holds only this rank's part of the grid
+    infinity_norm = max(mmax(diff), -mmin(diff))
     infinity_norms.append(infinity_norm)
 
     # Compute discrete L2 norm (RMS error)
@@ -183,37 +186,32 @@ for n in n_values:
     discrete_l2_norms.append(discrete_l2_norm)
 
 
+# Every rank holds the same values, so print them from rank 0 only
+rank0 = grid.distributor.myrank == 0
+
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
-print(infinity_norms)
+if rank0:
+    print(infinity_norms)
 assert slope > 1.9
 assert slope < 2.1
 
-# Plot
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(
-    h, np.exp(intercept) * h**2,
-    'k--',
-    label='Reference line of slope 2'
-)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("poisson_3d.png", dpi=200)
-plt.show()
-
-
-# Error vs iterations plot
-plt.figure(figsize=(6, 5))
-plt.semilogy(ksp_iters, infinity_norms, 'o-', color='darkgreen')
-plt.xlabel('KSP Iterations')
-plt.ylabel(r'Infinity Norm Error')
-plt.title('Error vs. KSP Iteration Count')
-plt.grid(True, which='both', ls='--')
-plt.tight_layout()
-plt.savefig("error_vs_iterations.png", dpi=200)
-plt.show()
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if grid.distributor.nprocs == 1:
+    # Plot
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(
+        h, np.exp(intercept) * h**2,
+        'k--',
+        label='Reference line of slope 2'
+    )
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("poisson_3d.png", dpi=200)
+    plt.show()
 
 
 # Make a table comparing solution against petsc4pdes solution
@@ -258,13 +256,14 @@ formatted_petsc4pdes_l2_norms = [f"{v:.5e}" for v in petsc4pdes_l2_norms]
 formatted_devito_l2_norms = [f"{v:.5e}" for v in discrete_l2_norms]
 
 
-# print infinity norms to screen with a line break
-print("Petsc4pdes Infinity Norms: %s\n" % formatted_petsc4pdes_infinity_norms)
-print("Devito Infinity Norms: %s\n" % formatted_devito_infinity_norms)
+if rank0:
+    # print infinity norms to screen with a line break
+    print("Petsc4pdes Infinity Norms: %s\n" % formatted_petsc4pdes_infinity_norms)
+    print("Devito Infinity Norms: %s\n" % formatted_devito_infinity_norms)
 
-# print l2 discrete norms to screen with a line break
-print("Petsc4pdes L2 Norms: %s\n" % formatted_petsc4pdes_l2_norms)
-print("Devito L2 Norms: %s\n" % formatted_devito_l2_norms)
+    # print l2 discrete norms to screen with a line break
+    print("Petsc4pdes L2 Norms: %s\n" % formatted_petsc4pdes_l2_norms)
+    print("Devito L2 Norms: %s\n" % formatted_devito_l2_norms)
 
 # Agreement to rounding
 assert np.allclose(infinity_norms, petsc4pdes_infinity_norms, rtol=1e-6, atol=1e-12)
