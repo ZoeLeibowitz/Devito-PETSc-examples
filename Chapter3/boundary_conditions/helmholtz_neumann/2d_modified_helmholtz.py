@@ -6,7 +6,7 @@ import matplotlib.gridspec as gridspec
 
 from devito.symbolics import retrieve_functions, INT
 from devito import (configuration, Operator, Eq, Grid, Function,
-                    SubDomain, switchconfig, norm)
+                    SubDomain, switchconfig, norm, mmax, mmin)
 from devito.petsc import petscsolve
 from devito.petsc.initialize import PetscInitialize
 configuration['compiler'] = 'custom'
@@ -14,6 +14,9 @@ os.environ['CC'] = 'mpicc'
 
 # Modified Helmholtz equation
 # Ref - https://www.firedrakeproject.org/demos/helmholtz.py.html
+
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 2d_modified_helmholtz.py
 
 
 PetscInitialize()
@@ -259,12 +262,16 @@ for n in n_values:
     op.apply()
 
     analytical = analytical_solution(X, Y)
+    # Assigning the whole grid array to a Function gives each rank its own part
+    u_exact = Function(name='u_exact', grid=grid, space_order=2)
+    u_exact.data[:] = analytical
 
     diff = Function(name='diff', grid=grid, space_order=2)
-    diff.data[:] = analytical[:] - u.data[:]
+    diff.data[:] = u_exact.data[:] - u.data[:]
 
-    # Compute infinity norm using numpy
-    infinity_norm = np.linalg.norm(diff.data[:].ravel(), ord=np.inf)
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks,
+    # whereas under MPI diff.data holds only this rank's part of the grid
+    infinity_norm = max(mmax(diff), -mmin(diff))
     infinity_norms.append(infinity_norm)
 
     # Compute discrete L2 norm (RMS error)
@@ -277,87 +284,92 @@ for n in n_values:
         X_plot, Y_plot = X.copy(), Y.copy()
         u_plot, exact_plot = u.data[:].copy(), analytical.copy()
 
-print(infinity_norms)
+# Every rank holds the same values, so print them from rank 0 only
+if grid.distributor.myrank == 0:
+    print(infinity_norms)
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
 assert slope > 1.9
 assert slope < 2.1
 
 
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(
-    h, np.exp(intercept) * h**2,
-    'k--',
-    label='Reference line of slope 2'
-)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("helmholtz_neumann.png", dpi=200)
-plt.show()
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if grid.distributor.nprocs == 1:
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(
+        h, np.exp(intercept) * h**2,
+        'k--',
+        label='Reference line of slope 2'
+    )
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("helmholtz_neumann.png", dpi=200)
+    plt.show()
 
 
 
 
 
-# ######################################## comparison plot at n = 33 ########################################
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
+    # ######################################## comparison plot at n = 33 ########################################
+    import matplotlib.pyplot as plt
+    import matplotlib.gridspec as gridspec
 
 
 
-plt.rcParams.update({
-    'font.size': 75, 
-    'axes.titlesize': 90,
-    'axes.labelsize': 85,
-    'xtick.labelsize': 60,
-    'ytick.labelsize': 60,   
-    'legend.fontsize': 70  
-})
+    plt.rcParams.update({
+        'font.size': 75, 
+        'axes.titlesize': 90,
+        'axes.labelsize': 85,
+        'xtick.labelsize': 60,
+        'ytick.labelsize': 60,   
+        'legend.fontsize': 70  
+    })
 
 
-# Create large figure
-fig = plt.figure(figsize=(75, 35))  # Massive size
+    # Create large figure
+    fig = plt.figure(figsize=(75, 35))  # Massive size
 
-# Use GridSpec for layout
-gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
+    # Use GridSpec for layout
+    gs = gridspec.GridSpec(1, 3, width_ratios=[1, 1, 0.05], wspace=0.25)
 
-# Subplots
-ax0 = plt.subplot(gs[0])
-ax1 = plt.subplot(gs[1])
-cax = plt.subplot(gs[2])  # For colorbar
+    # Subplots
+    ax0 = plt.subplot(gs[0])
+    ax1 = plt.subplot(gs[1])
+    cax = plt.subplot(gs[2])  # For colorbar
 
-# Devito solution
-c1 = ax0.contourf(X_plot, Y_plot, u_plot, levels=100, cmap='viridis')
-ax0.set_title('Devito Solution')
-ax0.set_xlabel('x')
-ax0.set_ylabel('y')
+    # Devito solution
+    c1 = ax0.contourf(X_plot, Y_plot, u_plot, levels=100, cmap='viridis')
+    ax0.set_title('Devito Solution')
+    ax0.set_xlabel('x')
+    ax0.set_ylabel('y')
 
-# Exact solution
-c2 = ax1.contourf(X_plot, Y_plot, exact_plot, levels=100, cmap='viridis')
-ax1.set_title('Exact Solution')
-ax1.set_xlabel('x')
-ax1.set_ylabel('y')
+    # Exact solution
+    c2 = ax1.contourf(X_plot, Y_plot, exact_plot, levels=100, cmap='viridis')
+    ax1.set_title('Exact Solution')
+    ax1.set_xlabel('x')
+    ax1.set_ylabel('y')
 
-# Sync color scales
-vmin = min(u_plot.min(), exact_plot.min())
-vmax = max(u_plot.max(), exact_plot.max())
-c1.set_clim(vmin, vmax)
-c2.set_clim(vmin, vmax)
+    # Sync color scales
+    vmin = min(u_plot.min(), exact_plot.min())
+    vmax = max(u_plot.max(), exact_plot.max())
+    c1.set_clim(vmin, vmax)
+    c2.set_clim(vmin, vmax)
 
-# Colorbar
-cb = fig.colorbar(c2, cax=cax)
-cb.set_label('Field u')
+    # Colorbar
+    cb = fig.colorbar(c2, cax=cax)
+    cb.set_label('Field u')
 
 
-for ax in [ax0, ax1]:
-    ax.tick_params(axis='x', pad=20)
-    ax.tick_params(axis='y', pad=20)
+    for ax in [ax0, ax1]:
+        ax.tick_params(axis='x', pad=20)
+        ax.tick_params(axis='y', pad=20)
 
-# Layout adjustment
-plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
+    # Layout adjustment
+    plt.subplots_adjust(left=0.02, right=0.95, top=0.92, bottom=0.12, wspace=0.25)
 
-# Save output
-plt.savefig("helmholtz_comparison.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
-plt.show()
+    # Save output
+    plt.savefig("helmholtz_comparison.png", dpi=200, bbox_inches='tight', pad_inches=0.2)
+    plt.show()
