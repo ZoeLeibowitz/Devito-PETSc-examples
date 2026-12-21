@@ -2,6 +2,9 @@
 The antisymmetric mirroring of modified_stencil_4th_order.py, generalised to
 any even space order so = 2m.
 
+Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+DEVITO_MPI=1 mpiexec -n 4 python3 mirror_any_order.py
+
 
 Same setup as modified_stencil_4th_order.py, but the subdomains are defined
 more generally... for example, the "interior" subdomain SubMain is defined as every point at least m points from
@@ -13,7 +16,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from devito import (Grid, Function, Eq, Operator, switchconfig,
-                    configuration, SubDomain, norm, sign)
+                    configuration, SubDomain, norm, sign, mmax, mmin)
 from devito.symbolics import retrieve_functions, INT
 
 from devito.petsc import petscsolve, EssentialBC
@@ -322,37 +325,46 @@ for so, ns in n_values.items():
 
         iters = summary.petsc[prefix].KSPGetIterationNumber
 
-        diff = Function(name='diff', grid=grid, space_order=so)
-        diff.data[:] = exact(X, Y) - p.data[:]
+        p_exact = Function(name='p_exact', grid=grid, space_order=so)
+        p_exact.data[:] = exact(X, Y)
 
-        # Compute infinity norm using numpy
-        infinity_norm = np.linalg.norm(diff.data[:].ravel(), ord=np.inf)
+        diff = Function(name='diff', grid=grid, space_order=so)
+        diff.data[:] = p_exact.data[:] - p.data[:]
+
+        # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
+        infinity_norm = max(mmax(diff), -mmin(diff))
         infinity_norms.append(infinity_norm)
 
         # Compute discrete L2 norm (RMS error)
         n_interior = np.prod([s - 1 for s in grid.shape])
         discrete_l2_norm = norm(diff) / np.sqrt(n_interior)
 
-        print(f'space order {so}, n = {n:4d}, its = {iters:5d}, '
-              f'inf error {infinity_norm:.6e}, L2 error {discrete_l2_norm:.6e}')
+        # Every rank holds the same values, so print them from rank 0 only
+        if grid.distributor.myrank == 0:
+            print(f'space order {so}, n = {n:4d}, its = {iters:5d}, '
+                  f'inf error {infinity_norm:.6e}, L2 error {discrete_l2_norm:.6e}')
 
     h = np.array([Lx/(n-1) for n in ns])
     slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
-    print(f'space order {so}: observed order {slope:.3f}')
+    if grid.distributor.myrank == 0:
+        print(f'space order {so}: observed order {slope:.3f}')
     assert abs(slope - so) < 0.1
 
     results[so] = (h, np.array(infinity_norms), slope)
 
 
-# Plot
-plt.figure(figsize=(6, 5))
-for k, (so, (h, e, slope)) in enumerate(results.items()):
-    plt.loglog(h, e, 'o-', label=rf'Space order {so}, $\hat{{q}} = {slope:.3f}$')
-    plt.loglog(h, e[0]*(h/h[0])**so, 'k--', lw=0.8,
-               label=r'Reference lines of slope $q$' if k == len(results) - 1 else None)
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.ylim(top=1e3)
-plt.legend(loc='upper left')
-plt.tight_layout()
-plt.savefig('mirror_any_order.png', dpi=200)
+# The figure is made in serial runs only, so that parallel runs do not
+# overwrite it
+if grid.distributor.nprocs == 1:
+    # Plot
+    plt.figure(figsize=(6, 5))
+    for k, (so, (h, e, slope)) in enumerate(results.items()):
+        plt.loglog(h, e, 'o-', label=rf'Space order {so}, $\hat{{q}} = {slope:.3f}$')
+        plt.loglog(h, e[0]*(h/h[0])**so, 'k--', lw=0.8,
+                   label=r'Reference lines of slope $q$' if k == len(results) - 1 else None)
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.ylim(top=1e3)
+    plt.legend(loc='upper left')
+    plt.tight_layout()
+    plt.savefig('mirror_any_order.png', dpi=200)
