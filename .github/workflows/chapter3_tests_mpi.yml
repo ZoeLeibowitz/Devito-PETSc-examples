@@ -268,6 +268,17 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 biharmonic_mpi_constrain.py
 
+    ##################### other_computations/tti #####################
+    - name: Run other_computations/tti - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/other_computations/tti \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 tti_pure_qp_petsc.py
+
 
     # Configure Git for commits
     - name: Configure git

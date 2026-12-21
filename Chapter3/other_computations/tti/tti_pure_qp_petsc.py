@@ -12,6 +12,9 @@ from devito.petsc.initialize import PetscInitialize
 configuration['compiler'] = 'custom'
 os.environ['CC'] = 'mpicc'
 
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 tti_pure_qp_petsc.py
+
 PetscInitialize()
 
 
@@ -162,95 +165,102 @@ with switchconfig():
     # print(op_all.ccode)
     op_all(dt=dt)
 
-
-# # Some useful definitions for plotting if nbl is set to any other value than zero
-# nxpad,nzpad = shape[0] + 2 * nbl, shape[1] + 2 * nbl
-# shape_pad   = np.array(shape) + 2 * nbl
-# origin_pad  = tuple([o - s*nbl for o, s in zip(origin, spacing)])
-# extent_pad  = tuple([s*(n-1) for s, n in zip(spacing, shape_pad)])
-
-# Some useful definitions for plotting if nbl is set to any other value than zero
-nxpad,nzpad = shape[0], shape[1]
-shape_pad   = np.array(shape)
-origin_pad  = tuple([o - s*0. for o, s in zip(origin, spacing)])
-extent_pad  = tuple([s*(n-1) for s, n in zip(spacing, shape_pad)])
+# norm reduces over all MPI ranks, and every rank holds the same value, so it is
+# printed from rank 0 only
+norm_p = norm(p)
+if model.grid.distributor.myrank == 0:
+    print("norm of p: ", norm_p)
 
 
-# NBVAL_IGNORE_OUTPUT
+# The figures are made in serial runs only, so that parallel runs do not
+# overwrite them
+if model.grid.distributor.nprocs == 1:
+    # # Some useful definitions for plotting if nbl is set to any other value than zero
+    # nxpad,nzpad = shape[0] + 2 * nbl, shape[1] + 2 * nbl
+    # shape_pad   = np.array(shape) + 2 * nbl
+    # origin_pad  = tuple([o - s*nbl for o, s in zip(origin, spacing)])
+    # extent_pad  = tuple([s*(n-1) for s, n in zip(spacing, shape_pad)])
 
-# Note: flip sense of second dimension to make the plot positive downwards
-plt_extent = [origin_pad[0], origin_pad[0] + extent_pad[0],
-              origin_pad[1] + extent_pad[1], origin_pad[1]]
-
-# Plot the wavefields, each normalized to scaled maximum of last time step
-# amax = 0.05 * np.max(np.abs(p.data[kt,:,:]))
-amax = 1.0 * np.max(np.abs(p.data[kt,:,:]))
+    # Some useful definitions for plotting if nbl is set to any other value than zero
+    nxpad,nzpad = shape[0], shape[1]
+    shape_pad   = np.array(shape)
+    origin_pad  = tuple([o - s*0. for o, s in zip(origin, spacing)])
+    extent_pad  = tuple([s*(n-1) for s, n in zip(spacing, shape_pad)])
 
 
-# Can play around with this to improve the animation (e.g 25)
-nsnaps = 10
-factor = round(time_range.num/nsnaps)
+    # NBVAL_IGNORE_OUTPUT
+
+    # Note: flip sense of second dimension to make the plot positive downwards
+    plt_extent = [origin_pad[0], origin_pad[0] + extent_pad[0],
+                  origin_pad[1] + extent_pad[1], origin_pad[1]]
+
+    # Plot the wavefields, each normalized to scaled maximum of last time step
+    # amax = 0.05 * np.max(np.abs(p.data[kt,:,:]))
+    amax = 1.0 * np.max(np.abs(p.data[kt,:,:]))
 
 
-# from IPython import embed; embed()
-fig, axes = plt.subplots(2, 5, figsize=(18, 7), sharex=True)
-fig.suptitle("Snapshots", size=14)
-for count, ax in enumerate(axes.ravel()):
-    snapshot = factor*count
-    ax.imshow(np.transpose(p.data[snapshot,nbl:-nbl,nbl:-nbl]), cmap="seismic",
-               vmin=-amax, vmax=+amax, extent=plt_extent)
-    ax.plot(model.domain_size[0]* .5, model.domain_size[1]* .5, \
-         'red', linestyle='None', marker='*', markersize=8, label="Source")
+    # Can play around with this to improve the animation (e.g 25)
+    nsnaps = 10
+    factor = round(time_range.num/nsnaps)
+
+
+    # from IPython import embed; embed()
+    fig, axes = plt.subplots(2, 5, figsize=(18, 7), sharex=True)
+    fig.suptitle("Snapshots", size=14)
+    for count, ax in enumerate(axes.ravel()):
+        snapshot = factor*count
+        ax.imshow(np.transpose(p.data[snapshot,nbl:-nbl,nbl:-nbl]), cmap="seismic",
+                   vmin=-amax, vmax=+amax, extent=plt_extent)
+        ax.plot(model.domain_size[0]* .5, model.domain_size[1]* .5, \
+             'red', linestyle='None', marker='*', markersize=8, label="Source")
+        ax.grid()
+        ax.tick_params('both', length=2, width=0.5, which='major',labelsize=10)
+        ax.set_title("Wavefield at t=%.2fms" % (factor*count*dt),fontsize=10)
+    for ax in axes[1, :]:
+        ax.set_xlabel("X Coordinate (m)",fontsize=10)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Z Coordinate (m)",fontsize=10)
+
+
+    plt.savefig('tti_pure_qp_petsc.png', dpi=300)
+
+
+
+
+
+    import numpy as np
+    import matplotlib.pyplot as plt
+    import matplotlib.animation as animation
+
+    # Create a figure
+    fig, ax = plt.subplots(figsize=(8,6))
+    im = ax.imshow(np.transpose(p.data[0, nbl:-nbl, nbl:-nbl]),
+                   cmap="seismic", vmin=-amax, vmax=+amax,
+                   extent=plt_extent)
+
+    # Add source marker
+    src_plot, = ax.plot(model.domain_size[0]*0.5, model.domain_size[1]*0.5,
+                        'red', linestyle='None', marker='*', markersize=8, label="Source")
+
+    # Titles and labels
+    ax.set_xlabel("X Coordinate (m)", fontsize=10)
+    ax.set_ylabel("Z Coordinate (m)", fontsize=10)
     ax.grid()
-    ax.tick_params('both', length=2, width=0.5, which='major',labelsize=10)
-    ax.set_title("Wavefield at t=%.2fms" % (factor*count*dt),fontsize=10)
-for ax in axes[1, :]:
-    ax.set_xlabel("X Coordinate (m)",fontsize=10)
-for ax in axes[:, 0]:
-    ax.set_ylabel("Z Coordinate (m)",fontsize=10)
 
+    title = ax.set_title("Wavefield at t=0.00 ms", fontsize=12)
 
-plt.savefig('tti_pure_qp_petsc.png', dpi=300)
+    # Animation update function
+    def update(frame):
+        snapshot = frame
+        im.set_data(np.transpose(p.data[snapshot, nbl:-nbl, nbl:-nbl]))
+        title.set_text(f"Wavefield at t={snapshot*dt:.2f} ms")
+        return im, title
 
+    # Number of frames
+    nframes = p.data.shape[0] 
 
-# print norm of p
-print("norm of p: ", norm(p))
+    ani = animation.FuncAnimation(fig, update, frames=range(0, nframes, factor),
+                                  blit=False, interval=300)
+    ani.save("wavefield.gif", writer="pillow", fps=5)
 
-
-
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.animation as animation
-
-# Create a figure
-fig, ax = plt.subplots(figsize=(8,6))
-im = ax.imshow(np.transpose(p.data[0, nbl:-nbl, nbl:-nbl]),
-               cmap="seismic", vmin=-amax, vmax=+amax,
-               extent=plt_extent)
-
-# Add source marker
-src_plot, = ax.plot(model.domain_size[0]*0.5, model.domain_size[1]*0.5,
-                    'red', linestyle='None', marker='*', markersize=8, label="Source")
-
-# Titles and labels
-ax.set_xlabel("X Coordinate (m)", fontsize=10)
-ax.set_ylabel("Z Coordinate (m)", fontsize=10)
-ax.grid()
-
-title = ax.set_title("Wavefield at t=0.00 ms", fontsize=12)
-
-# Animation update function
-def update(frame):
-    snapshot = frame
-    im.set_data(np.transpose(p.data[snapshot, nbl:-nbl, nbl:-nbl]))
-    title.set_text(f"Wavefield at t={snapshot*dt:.2f} ms")
-    return im, title
-
-# Number of frames
-nframes = p.data.shape[0] 
-
-ani = animation.FuncAnimation(fig, update, frames=range(0, nframes, factor),
-                              blit=False, interval=300)
-ani.save("wavefield.gif", writer="pillow", fps=5)
-
-plt.close(fig)
+    plt.close(fig)
