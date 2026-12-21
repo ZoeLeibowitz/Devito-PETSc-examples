@@ -235,6 +235,17 @@ jobs:
           $DOCKER_IMAGE \
           mpiexec --oversubscribe -n $MPI_N python3 wave_3d.py
 
+    ##################### nonlinear/reaction #####################
+    - name: Run nonlinear/reaction - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/nonlinear/reaction \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 reaction.py
+
     ################################## 331 (mixed petscsolve) ##################################
 
     - name: Run coupled/biharmonic - parallel

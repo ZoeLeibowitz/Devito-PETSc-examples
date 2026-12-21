@@ -1,7 +1,8 @@
 import os
 import numpy as np
 
-from devito import Grid, Function, Eq, Operator, Border, configuration
+from devito import Grid, Function, Eq, Operator, Border, configuration, mmax, mmin
+from devito.mpi import MPI
 from devito import sqrt
 
 from devito.petsc import petscsolve, EssentialBC
@@ -20,7 +21,13 @@ os.environ['CC'] = 'mpicc'
 # Exact solution: u(x) = M(x + 1)^4
 # ref - https://github.com/bueler/p4pdes/blob/master/c/ch4/reaction.c
 
+# Run in serial, or in parallel with MPI, e.g. on 4 ranks:
+# DEVITO_MPI=1 mpiexec -n 4 python3 reaction.py
+
 PetscInitialize()
+
+# Every rank holds the same values, so print them from rank 0 only
+rank0 = MPI.COMM_WORLD.rank == 0
 
 rho = np.float64(10.)
 M = (rho/12.)**2
@@ -72,7 +79,12 @@ def solve(n, solver_parameters=None):
     summary = op.apply()
 
     newton_iters = summary.petsc[('section0', 'reaction')].SNESGetIterationNumber
-    infinity_norm = np.linalg.norm(u.data[:] - exact(X), ord=np.inf)
+    u_exact = Function(name='u_exact', grid=grid, space_order=2)
+    u_exact.data[:] = exact(X)
+    diff = Function(name='diff', grid=grid, space_order=2)
+    diff.data[:] = u_exact.data[:] - u.data[:]
+    # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
+    infinity_norm = max(mmax(diff), -mmin(diff))
     return infinity_norm, newton_iters
 
 
@@ -89,25 +101,30 @@ for n in n_values:
     newton_iters.append(its)
 
 slope, intercept = np.polyfit(np.log(h), np.log(infinity_norms), 1)
-print(infinity_norms)
-print(newton_iters)
+if rank0:
+    print(infinity_norms)
+    print(newton_iters)
 assert slope > 1.9
 assert slope < 2.1
 
-# Convergence Plot
-plt.figure(figsize=(6, 5))
-plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
-plt.loglog(h, infinity_norms[0]*(h/h[0])**2, 'k--', lw=0.8,
-           label='Reference line of slope 2')
-plt.xlabel(r'Grid spacing $h$')
-plt.ylabel(r'$\|e\|_\infty$')
-plt.legend()
-plt.tight_layout()
-plt.savefig("reaction.png", dpi=200)
-plt.show()
+# The figure is made in serial runs only, so that parallel runs do not
+# overwrite it
+if MPI.COMM_WORLD.size == 1:
+    # Convergence Plot
+    plt.figure(figsize=(6, 5))
+    plt.loglog(h, infinity_norms, 'o-', label=rf'Observed order $\hat{{q}} = {slope:.3f}$', color='orange')
+    plt.loglog(h, infinity_norms[0]*(h/h[0])**2, 'k--', lw=0.8,
+               label='Reference line of slope 2')
+    plt.xlabel(r'Grid spacing $h$')
+    plt.ylabel(r'$\|e\|_\infty$')
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("reaction.png", dpi=200)
+    plt.show()
 
 
 # petscsolve defaults treat the problem as linear. The solve then reports
 # convergence... but the answer is wrong
 e, its = solve(33)
-print(f"Default solver options, n=33: error {e:.3e}")
+if rank0:
+    print(f"Default solver options, n=33: error {e:.3e}")
