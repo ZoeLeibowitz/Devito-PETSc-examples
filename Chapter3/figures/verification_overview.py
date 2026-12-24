@@ -10,54 +10,51 @@ NUMBER = "#78909C"
 TEXT = "#222222"
 
 SECTION_COLOURS = {
-    "3.3": ("#1B5E20", "#E8F5E9", "Boundary conditions beyond Dirichlet"),
-    "3.5": ("#E65100", "#FFF3E0", "Higher order spatial discretisations"),
+    "3.3": ("#1B5E20", "#E8F5E9", "Boundary conditions"),
+    "3.5": ("#E65100", "#FFF3E0", "Higher order in space"),
     "3.6": ("#4A148C", "#F3E5F5", "Time dependent problems"),
 }
 
 CELLS = [
-    ("3.2", "Problems in one,\ntwo and three\ndimensions",
-     r"$\mathtt{DMDA}$ and callback" "\n" r"loop nests for any $\mathtt{Grid}$," "\n"
-     "Dirichlet conditions"),
-    ("3.3.1", "Neumann\nconditions", "user modified stencils\nin the residual\nand Jacobian"),
-    ("3.3.2", "Mixed conditions\non a rectangular\ngrid",
-     r"$\mathtt{EssentialBC}$s with" "\n" "modified stencils,\n"
-     r"$\mathtt{DMDA}$ with $n_x \neq n_y$"),
-    ("3.3.3", "Robin conditions", None),
+    ("3.2", "Problems in one, two\nand three dimensions",
+     r"$\mathtt{DMDA}$ and callback loop nests" "\n"
+     r"for any $\mathtt{Grid}$, Dirichlet conditions"),
+    ("3.3.1", "Neumann conditions", "user modified stencils in\nthe residual and Jacobian"),
+    ("3.3.2", "Mixed conditions on\na rectangular grid",
+     r"$\mathtt{EssentialBC}$s with modified" "\n"
+     r"stencils, $\mathtt{DMDA}$ with $n_x \neq n_y$"),
     ("3.4", "Singular systems\nand null spaces", "null spaces attached\nto the Jacobian"),
     ("3.5.1", "Modified stencils\nat higher orders",
-     r"callbacks and $\mathtt{DMDA}$" "\n" r"follow the $\mathtt{space\_order}$," "\n"
-     "orders 2 to 8"),
+     r"callbacks and $\mathtt{DMDA}$ follow the" "\n"
+     r"$\mathtt{space\_order}$, orders 2 to 8"),
     ("3.5.2", "Custom finite\ndifference weights",
-     "compact schemes,\nuser's weights\nin callbacks"),
-    ("3.6.1", "Implicit time\nstepping",
-     r"$\mathtt{SNESSolve}$ in time loop," "\n" "time data via user\ncontext, residual and\n"
-     r"Jacobian of the scheme" "\n" r"set by the $\mathtt{Eq}$"),
-    ("3.6.2", "Time dependent\nboundary\nconditions",
-     r"loop variable $\mathtt{time}$" "\n" "updated in user context\n"
-     r"before each $\mathtt{SNESSolve}$"),
-    ("3.6.3", "Second\nderivatives\nin time", "multiple time levels\nin the residual"),
-    ("3.6.4", "IMEX schemes",
-     "explicit terms only in\nthe residual, implicit\nterms in the Jacobian"),
-    ("3.7", "Nonlinear\nproblems", "nonlinear residuals,\nJFNK through\nsolver options"),
-    ("3.8", "Staggered grids", None),
+     "compact schemes, user's\nweights in callbacks"),
+    ("3.6.1", "Implicit time stepping",
+     r"$\mathtt{SNESSolve}$ in time loop, residual" "\n"
+     r"and Jacobian set by the $\mathtt{Eq}$"),
+    ("3.6.2", "Time dependent\nboundary conditions",
+     r"$\mathtt{time}$ updated in the user" "\n"
+     r"context before each $\mathtt{SNESSolve}$"),
+    ("3.6.3", "Second derivatives\nin time", "multiple time levels\nin the residual"),
+    ("3.7", "Nonlinear problems", "nonlinear residuals, JFNK\nthrough solver options"),
+    ("3.8", "Staggered grids",
+     "unknowns between grid points,\npoints outside the domain\nremoved"),
     ("3.9", "Coupled systems",
-     r"$\mathtt{DMDA}$ with dof > 1," "\n" "one callback per\nJacobian block"),
-    ("3.10", "Solves\nalongside other\ncomputations in\na simulation",
+     r"$\mathtt{DMDA}$ with dof > 1, one" "\n" "callback per Jacobian block"),
+    ("3.10", "Solves alongside\nother computations",
      "solve, explicit updates\nand sparse operations\n" r"in one $\mathtt{Operator}$"),
-    ("3.11", "Immersed\nboundaries\nwith Schism",
-     "compatibility with other\nlibraries, immersed\nboundary stencils in\nan implicit solve"),
+    ("3.11", "Immersed boundaries\nwith Schism",
+     "stencils from another library\nin an implicit solve"),
 ]
-NCOL = 4
+NCOL = 3
 NROW = (len(CELLS) + NCOL - 1) // NCOL
 
 W = 4.96          # figure width, in inches (the text width of the thesis)
 margin = 0.02     # space around the grid
 gap = 0.08        # space between squares
 bw = (W - 2 * margin - (NCOL - 1) * gap) / NCOL
-bh = 1.12         # height of a square
-key_h = 0.42      # height of the key below the grid
-H = 2 * margin + NROW * bh + (NROW - 1) * gap + key_h
+bh = 0.95         # height of a square
+H = 2 * margin + NROW * bh + (NROW - 1) * gap
 
 fig = plt.figure(figsize=(W, H))
 ax = fig.add_axes([0, 0, 1, 1])
@@ -94,9 +91,9 @@ for k, (number, title, note) in enumerate(CELLS):
     else:
         texts.append(ax.text(cx, 0, note, ha="center", va="top", fontsize=6.5, color=TEXT,
                              linespacing=1.2))
-    stacks.append((texts, (y1 - bh / 2)))
+    stacks.append((texts, y1, row))
 
-# Centre each stack of number, title and note vertically in its square
+# Line up the numbers, the titles and the notes across each row
 fig.canvas.draw()
 inv = ax.transData.inverted()
 
@@ -106,33 +103,42 @@ def extent(t):
     return a0, b0, a1, b1
 
 
-spacing = [0.05, 0.07]   # after the number, after the title
-for texts, yc in stacks:
-    heights = [extent(t)[3] - extent(t)[1] for t in texts]
-    y = yc + (sum(heights) + sum(spacing)) / 2
-    for t, h, s in zip(texts, heights, spacing + [0]):
-        t.set_y(y)
-        y -= h + s
+top = 0.09               # from the top of a square to its number
+spacing = [0.05, 0.07]   # after the number, after the tallest title of the row
 
-# Key, centred below the grid, for the sections with subsections
-y_key = -H + margin + key_h / 2
-sw, sw_gap, entry_gap = 0.13, 0.05, 0.12   # swatch width, swatch to label, between entries
-key_texts = [ax.text(0, y_key, label, ha="left", va="center", fontsize=5.4, color=TEXT)
-             for _, _, label in SECTION_COLOURS.values()]
-fig.canvas.draw()
-widths = [extent(t)[2] - extent(t)[0] for t in key_texts]
-total = sum(sw + sw_gap + w for w in widths) + entry_gap * (len(widths) - 1)
-xk = (W - total) / 2
-for (edge, fill, _), t, w in zip(SECTION_COLOURS.values(), key_texts, widths):
-    ax.add_patch(FancyBboxPatch((xk, y_key - 0.045), sw, 0.09,
+
+def height(t):
+    _, b0, _, b1 = extent(t)
+    return b1 - b0
+
+
+number_h = max(height(texts[0]) for texts, _, _ in stacks)
+title_h = [max(height(texts[1]) for texts, _, r in stacks if r == row) for row in range(NROW)]
+for (number, title, note), y1, row in stacks:
+    y = y1 - top
+    number.set_y(y)
+    y -= number_h + spacing[0]
+    title.set_y(y)
+    y -= title_h[row] + spacing[1]
+    note.set_y(y)
+
+# Key, in the space left in the last row, for the sections with subsections
+sw, sw_gap, line = 0.16, 0.07, 0.2   # swatch width, swatch to label, line spacing
+x_key = margin + (len(CELLS) % NCOL) * (bw + gap) + 0.07
+y_mid = -H + margin + bh / 2
+cap = 0.73 * 6.5 / 72   # height of a capital letter, to centre it on its swatch
+key_texts = []
+for i, (edge, fill, label) in enumerate(SECTION_COLOURS.values()):
+    y = y_mid + (len(SECTION_COLOURS) - 1) / 2 * line - i * line
+    ax.add_patch(FancyBboxPatch((x_key, y - 0.05), sw, 0.1,
                                 boxstyle="round,pad=0,rounding_size=0.02",
                                 linewidth=0.8, edgecolor=edge, facecolor=fill))
-    t.set_x(xk + sw + sw_gap)
-    xk += sw + sw_gap + w + entry_gap
+    key_texts.append(ax.text(x_key + sw + sw_gap, y - cap / 2, label, ha="left",
+                             va="baseline", fontsize=6.5, color=TEXT))
 
 # Every text must stay inside its square, and the key inside the figure
 fig.canvas.draw()
-for (texts, _), (bx0, by0, bx1, by1) in zip(stacks, boxes):
+for (texts, _, _), (bx0, by0, bx1, by1) in zip(stacks, boxes):
     for t in texts:
         a0, b0, a1, b1 = extent(t)
         assert a0 > bx0 + 0.03 and a1 < bx1 - 0.03, t.get_text()
