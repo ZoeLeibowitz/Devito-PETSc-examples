@@ -280,6 +280,36 @@ jobs:
           mpiexec --oversubscribe -n $MPI_N python3 tti_pure_qp_petsc.py
 
 
+    ################################ staggered ################################
+    - name: Run staggered - petscsolve - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 staggered_acoustic.py
+
+    - name: Run staggered - explicit Devito - parallel
+      run: |
+        docker run --rm -t \
+          -e DEVITO_MPI \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          mpiexec --oversubscribe -n $MPI_N python3 staggered_acoustic_devito.py
+
+    - name: Run staggered - compare the fields from the parallel runs
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 compare.py
+
     # Configure Git for commits
     - name: Configure git
       run: |

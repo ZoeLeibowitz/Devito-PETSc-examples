@@ -24,7 +24,7 @@ dt = 1e2*(1. / np.sqrt(2.)) / 60.
 time_range = TimeAxis(start=t0, stop=tn, step=dt)
 
 src = DGaussSource(name='src', grid=grid, f0=0.01, time_range=time_range, a=0.004)
-src.coordinates.data[:] = [1000., 1000.]
+src.coordinates.data[:] = np.array([1000., 1000.])
 
 # Now we create the velocity and pressure fields
 p2 = TimeFunction(name='p2', grid=grid, staggered=NODE, space_order=2, time_order=1)
@@ -86,5 +86,7 @@ norm_p4 = norm(p4)
 assert np.isclose(norm_p4, .33736, atol=1e-4, rtol=0)
 
 # Save the fields, to compare with the PETSc version
-np.savez('fields_devito.npz', p2=p2.data[:], vx2=vx2.data[:], vz2=vz2.data[:],
-         p4=p4.data[:], vx4=vx4.data[:], vz4=vz4.data[:])
+# With MPI, the full fields are gathered onto one process, which writes the file
+fields = {f.name: f.data_gather() for f in (p2, vx2, vz2, p4, vx4, vz4)}
+if grid.distributor.myrank == 0:
+    np.savez('fields_devito.npz', **fields)

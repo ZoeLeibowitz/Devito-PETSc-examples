@@ -230,6 +230,36 @@ jobs:
           $DOCKER_IMAGE \
           python3 tti_pure_qp_petsc.py
 
+    # Run staggered - petscsolve - serial
+    - name: Run staggered - petscsolve - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 staggered_acoustic.py
+
+    # Run staggered - explicit Devito - serial
+    - name: Run staggered - explicit Devito - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 staggered_acoustic_devito.py
+
+    # Run staggered - compare - serial
+    - name: Run staggered - compare - serial
+      run: |
+        docker run --rm -t \
+          -v ${{ github.workspace }}:/workspace \
+          -w /workspace/Chapter3/staggered \
+          -u $(id -u):$(id -g) \
+          $DOCKER_IMAGE \
+          python3 compare.py
+
     # Run libraries/schism - serial, in the image with Schism added
     - name: Run libraries/schism - serial
       run: |
