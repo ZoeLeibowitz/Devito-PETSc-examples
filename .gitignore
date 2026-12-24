@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+Chapter6/**/tmp/
+Chapter3/staggered/*.npz
