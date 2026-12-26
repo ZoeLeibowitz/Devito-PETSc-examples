@@ -69,11 +69,14 @@ def solve(scheme):
     return {time: u.data[int(round(time/dt))] for time in times}
 
 
-def max_error(values, time):
+def max_error(values, time, boundary_only=False):
     # Infinity norm of the error. mmax and mmin reduce over all MPI ranks
     e = Function(name='e', grid=grid, space_order=2)
     e.data[:] = exact(X, Y, Z, time)
     e.data[:] = values - e.data[:]
+    if boundary_only:
+        # Ignore the interior points
+        e.data[1:-1, 1:-1, 1:-1] = 0.
     return max(mmax(e), -mmin(e))
 
 
@@ -81,13 +84,20 @@ solutions = {}
 for scheme in ('BTCS', 'CN'):
     solutions[scheme] = solve(scheme)
     errors = [max_error(solutions[scheme][time], time) for time in times]
+    boundary_errors = [max_error(solutions[scheme][time], time, boundary_only=True)
+                       for time in times]
     # Every rank holds the same values, so print them from rank 0 only
     if grid.distributor.myrank == 0:
         print('%-4s ||e||_inf at t = %s: %s'
               % (scheme, ', '.join('%g' % time for time in times),
                  ' '.join('%.3e' % e for e in errors)))
-    # Boundary values one time step behind would give errors of about 3e-4
+        print('%-4s on the boundary only: %s'
+              % (scheme, ' '.join('%.3e' % e for e in boundary_errors)))
     assert max(errors) < 5e-5
+    # The boundary values are set to the exact solution at the target's time level,
+    # so they match it to rounding error. With t instead of (t + 1) in g, they are
+    # one time step late and the error is 2.8e-4
+    assert max(boundary_errors) < 1e-12
 
 
 # The figures are made in serial runs only, so that parallel runs do not
