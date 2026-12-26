@@ -46,6 +46,9 @@ vz2 = TimeFunction(name='vz2', grid=grid, staggered=(z,), space_order=2, time_or
 t = grid.stepping_dim
 time = grid.time_dim
 
+# The scheme is explicit, so each Jacobian is a positive multiple of the identity (SPD)
+params = {'ksp_type': 'cg', 'pc_type': 'none', 'ksp_rtol': 1e-12}
+
 # We need some initial conditions
 V_p = 4.0
 density = 1.
@@ -60,12 +63,12 @@ src_p_2 = src.inject(field=p2.forward, expr=src)
 v_x_2 = Eq(vx2.dt, ro * p2.dx)
 v_z_2 = Eq(vz2.dt, ro * p2.dz)
 
-petsc_v_x_2 = petscsolve(v_x_2, target=vx2.forward)
-petsc_v_z_2 = petscsolve(v_z_2, target=vz2.forward)
+petsc_v_x_2 = petscsolve(v_x_2, target=vx2.forward, solver_parameters=params)
+petsc_v_z_2 = petscsolve(v_z_2, target=vz2.forward, solver_parameters=params)
 
 p_2 = Eq(p2.dt, l2m * (vx2.forward.dx + vz2.forward.dz))
 
-petsc_p_2 = petscsolve(p_2, target=p2.forward, solver_parameters={'ksp_rtol': 1e-7})
+petsc_p_2 = petscsolve(p_2, target=p2.forward, solver_parameters=params)
 
 with switchconfig(language='petsc'):
     op_2 = Operator([petsc_v_x_2, petsc_v_z_2, petsc_p_2, src_p_2], opt='noop')
@@ -85,12 +88,12 @@ src_p_4 = src.inject(field=p4.forward, expr=src)
 v_x_4 = Eq(vx4.dt, ro * p4.dx)
 v_z_4 = Eq(vz4.dt, ro * p4.dz)
 
-petsc_v_x_4 = petscsolve(v_x_4, target=vx4.forward)
-petsc_v_z_4 = petscsolve(v_z_4, target=vz4.forward)
+petsc_v_x_4 = petscsolve(v_x_4, target=vx4.forward, solver_parameters=params)
+petsc_v_z_4 = petscsolve(v_z_4, target=vz4.forward, solver_parameters=params)
 
 p_4 = Eq(p4.dt, l2m * (vx4.forward.dx + vz4.forward.dz))
 
-petsc_p_4 = petscsolve(p_4, target=p4.forward, solver_parameters={'ksp_rtol': 1e-7})
+petsc_p_4 = petscsolve(p_4, target=p4.forward, solver_parameters=params)
 
 with switchconfig(language='petsc'):
     op_4 = Operator([petsc_v_x_4, petsc_v_z_4, petsc_p_4, src_p_4], opt='noop')
