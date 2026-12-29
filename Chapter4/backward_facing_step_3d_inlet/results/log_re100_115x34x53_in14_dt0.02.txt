@@ -1,0 +1,323 @@
+Operator `kernel_init` ran in 0.04 s
+Operator `kernel_init` ran in 0.02 s
+Operator `kernel_init` ran in 0.05 s
+Operator `kernel_init` ran in 0.09 s
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+/home/zl5621/devito_original/devito/devito/symbolics/unevaluation.py:9: SymPyDeprecationWarning: 
+
+Using non-Expr arguments in Mul is deprecated (in this case, one of
+the arguments has type 'PetscInt').
+
+If you really did intend to use a multiplication or addition operation with
+this object, use the * or + operator instead.
+
+See https://docs.sympy.org/latest/explanation/active-deprecations.html#non-expr-args-deprecated
+for details.
+
+This has been deprecated since SymPy version 1.7. It
+will be removed in a future version of SymPy.
+
+  return cls.__base__.__new__(cls, *args, evaluate=False, **kwargs)
+In file included from /home/zl5621/petsc/include/petscsys.h:1656,
+                 from /home/zl5621/petsc/include/petscvec.h:8,
+                 from /home/zl5621/petsc/include/petscmat.h:6,
+                 from /home/zl5621/petsc/include/petscpc.h:6,
+                 from /home/zl5621/petsc/include/petscksp.h:6,
+                 from /home/zl5621/petsc/include/petscsnes.h:6,
+                 from /tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:12:
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c: In function ‘sendrecv0’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:734:3: note: in expansion of macro ‘MPI_Irecv’
+  734 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:739:3: note: in expansion of macro ‘MPI_Isend’
+  739 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:740:3: note: in expansion of macro ‘MPI_Wait’
+  740 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:741:3: note: in expansion of macro ‘MPI_Wait’
+  741 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c: In function ‘sendrecv1’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:761:3: note: in expansion of macro ‘MPI_Irecv’
+  761 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:766:3: note: in expansion of macro ‘MPI_Isend’
+  766 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:767:3: note: in expansion of macro ‘MPI_Wait’
+  767 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/52279b39ce3c90faf0e9fe795e2a303438b91249.c:768:3: note: in expansion of macro ‘MPI_Wait’
+  768 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+In file included from /home/zl5621/petsc/include/petscsys.h:1656,
+                 from /home/zl5621/petsc/include/petscvec.h:8,
+                 from /home/zl5621/petsc/include/petscmat.h:6,
+                 from /home/zl5621/petsc/include/petscpc.h:6,
+                 from /home/zl5621/petsc/include/petscksp.h:6,
+                 from /home/zl5621/petsc/include/petscsnes.h:6,
+                 from /tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:12:
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c: In function ‘sendrecv0’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:734:3: note: in expansion of macro ‘MPI_Irecv’
+  734 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:739:3: note: in expansion of macro ‘MPI_Isend’
+  739 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:740:3: note: in expansion of macro ‘MPI_Wait’
+  740 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:741:3: note: in expansion of macro ‘MPI_Wait’
+  741 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c: In function ‘sendrecv1’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:761:3: note: in expansion of macro ‘MPI_Irecv’
+  761 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:766:3: note: in expansion of macro ‘MPI_Isend’
+  766 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:767:3: note: in expansion of macro ‘MPI_Wait’
+  767 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/fb1d8728ca51c6588c7303096e32803b3ef3fa50.c:768:3: note: in expansion of macro ‘MPI_Wait’
+  768 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+In file included from /home/zl5621/petsc/include/petscsys.h:1656,
+                 from /home/zl5621/petsc/include/petscvec.h:8,
+                 from /home/zl5621/petsc/include/petscmat.h:6,
+                 from /home/zl5621/petsc/include/petscpc.h:6,
+                 from /home/zl5621/petsc/include/petscksp.h:6,
+                 from /home/zl5621/petsc/include/petscsnes.h:6,
+                 from /tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:12:
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c: In function ‘sendrecv0’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:734:3: note: in expansion of macro ‘MPI_Irecv’
+  734 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:739:3: note: in expansion of macro ‘MPI_Isend’
+  739 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:740:3: note: in expansion of macro ‘MPI_Wait’
+  740 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:741:3: note: in expansion of macro ‘MPI_Wait’
+  741 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c: In function ‘sendrecv1’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:761:3: note: in expansion of macro ‘MPI_Irecv’
+  761 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:766:3: note: in expansion of macro ‘MPI_Isend’
+  766 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:767:3: note: in expansion of macro ‘MPI_Wait’
+  767 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/accb92f582d2b2d9efe991e34b04cdfa05326710.c:768:3: note: in expansion of macro ‘MPI_Wait’
+  768 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+In file included from /home/zl5621/petsc/include/petscsys.h:1656,
+                 from /home/zl5621/petsc/include/petscvec.h:8,
+                 from /home/zl5621/petsc/include/petscmat.h:6,
+                 from /home/zl5621/petsc/include/petscpc.h:6,
+                 from /home/zl5621/petsc/include/petscksp.h:6,
+                 from /home/zl5621/petsc/include/petscsnes.h:6,
+                 from /tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:12:
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c: In function ‘sendrecv0’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:734:3: note: in expansion of macro ‘MPI_Irecv’
+  734 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:739:3: note: in expansion of macro ‘MPI_Isend’
+  739 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:740:3: note: in expansion of macro ‘MPI_Wait’
+  740 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:741:3: note: in expansion of macro ‘MPI_Wait’
+  741 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c: In function ‘sendrecv1’:
+/home/zl5621/petsc/include/petsclog.h:492:150: warning: value computed is not used [-Wunused-value]
+  492 |       (PetscAddLogDouble(&petsc_irecv_ct, &petsc_irecv_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_irecv_len), &(petsc_irecv_len_th)) || MPI_Irecv((buf), (count), (datatype), (source), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:761:3: note: in expansion of macro ‘MPI_Irecv’
+  761 |   MPI_Irecv(a1_vec,x_size*y_size*z_size,MPI_DOUBLE,fromrank,13,comm,&rrecv);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:498:150: warning: value computed is not used [-Wunused-value]
+  498 |       (PetscAddLogDouble(&petsc_isend_ct, &petsc_isend_ct_th, 1) || PetscMPITypeSize((count), (datatype), &(petsc_isend_len), &(petsc_isend_len_th)) || MPI_Isend((buf), (count), (datatype), (dest), (tag), (comm), (request)))
+      |                                                                                                                                                      ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:766:3: note: in expansion of macro ‘MPI_Isend’
+  766 |   MPI_Isend(a0_vec,x_size*y_size*z_size,MPI_DOUBLE,torank,13,comm,&rsend);
+      |   ^~~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:767:3: note: in expansion of macro ‘MPI_Wait’
+  767 |   MPI_Wait(&rsend,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+/home/zl5621/petsc/include/petsclog.h:523:171: warning: value computed is not used [-Wunused-value]
+  523 |     #define MPI_Wait(request, status) (PetscAddLogDouble(&petsc_wait_ct, &petsc_wait_ct_th, 1) || PetscAddLogDouble(&petsc_sum_of_waits_ct, &petsc_sum_of_waits_ct_th, 1) || MPI_Wait((request), (status)))
+      |                                                                                                                                                                           ^~
+/tmp/devito-jitcache-uid1562842/50007abbdecd93711a4b454079c26d15b3b54025.c:768:3: note: in expansion of macro ‘MPI_Wait’
+  768 |   MPI_Wait(&rrecv,MPI_STATUS_IGNORE);
+      |   ^~~~~~~~
+Operator `Kernel` ran in 306.14 s
+t=4.000 step=200 residual=1.239e-01 Courant=0.297
+Operator `Kernel` ran in 277.30 s
+t=8.000 step=400 residual=2.566e-02 Courant=0.301
+Operator `Kernel` ran in 263.99 s
+t=12.000 step=600 residual=6.891e-03 Courant=0.301
+Operator `Kernel` ran in 263.71 s
+t=16.000 step=800 residual=2.740e-03 Courant=0.301
+Operator `Kernel` ran in 250.66 s
+t=20.000 step=1000 residual=1.261e-03 Courant=0.301
+Operator `Kernel` ran in 213.22 s
+t=24.000 step=1200 residual=6.085e-04 Courant=0.301
+Operator `Kernel` ran in 198.31 s
+t=28.000 step=1400 residual=2.446e-04 Courant=0.301
+Operator `Kernel` ran in 174.43 s
+t=32.000 step=1600 residual=6.697e-05 Courant=0.301
+Operator `Kernel` ran in 114.00 s
+t=36.000 step=1800 residual=1.622e-05 Courant=0.301
+Operator `Kernel` ran in 51.70 s
+t=40.000 step=2000 residual=3.962e-06 Courant=0.301
+Operator `Kernel` ran in 50.20 s
+t=44.000 step=2200 residual=9.963e-07 Courant=0.301
+Operator `Kernel` ran in 50.12 s
+t=48.000 step=2400 residual=2.564e-07 Courant=0.301
+Operator `Kernel` ran in 19.77 s
+t=52.000 step=2600 residual=6.673e-08 Courant=0.301
+{'re': 100, 'nx': 115, 'ny': 34, 'nz': 53, 'j_step': 16, 'i_step': 14, 'tol': 1e-07, 'x_r': 2.888586087239525, 'upper_start': None, 'upper_end': None, 'upper_length': None, 'max_div': 2.3189979450610743e-10, 'flow_rate': 4.253928168422931, 'flow_rate_diff': 2.0881252282833884e-10, 'outflow_diff': 0.01783658123701279, 'h': 0.47058823529411764, 'dt': 0.02, 'steps': 2600, 't': 52.0, 'residual': 6.673350205765871e-08, 'courant_max': 0.3012216887868306}
+Operator `kernel_finalize` ran in 0.01 s
+Operator `kernel_finalize` ran in 0.03 s
+Operator `kernel_finalize` ran in 0.03 s
+Operator `kernel_finalize` ran in 0.03 s
